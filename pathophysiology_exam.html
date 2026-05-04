@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathophysiology MCQ Exam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --danger: #f85149;
+    --warning: #e3b341;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --correct: #1a4a2e;
+    --correct-border: #3fb950;
+    --wrong: #4a1a1a;
+    --wrong-border: #f85149;
+    --neutral: #1c2128;
+    --neutral-border: #58a6ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* SPLASH SCREEN */
+  #splash {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 0%, #1a2a4a 0%, #0d1117 60%);
+    text-align: center;
+  }
+
+  .splash-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  #splash h1 {
+    font-family: 'Merriweather', serif;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  #splash p {
+    color: var(--text2);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-card .lbl {
+    font-size: 0.72rem;
+    color: var(--text2);
+    margin-top: 0.2rem;
+  }
+
+  .topics-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+  }
+
+  .topics-list h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text2);
+    margin-bottom: 0.6rem;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-item:last-child { border-bottom: none; }
+  .topic-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 1rem;
+  }
+
+  .mode-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: var(--text);
+    font-size: 0.88rem;
+  }
+
+  .mode-btn:hover { border-color: var(--accent); background: var(--surface2); }
+  .mode-btn.selected { border-color: var(--accent); background: #1a2a4a; }
+  .mode-btn .mode-icon { font-size: 1.4rem; display: block; margin-bottom: 0.3rem; }
+  .mode-btn .mode-name { font-weight: 600; }
+  .mode-btn .mode-desc { font-size: 0.72rem; color: var(--text2); margin-top: 0.2rem; }
+
+  .start-btn {
+    background: linear-gradient(135deg, #1f6feb, #58a6ff);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.9rem 2.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 0.5rem;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(88,166,255,0.3); }
+  .start-btn:active { transform: translateY(0); }
+
+  /* EXAM SCREEN */
+  #exam { display: none; min-height: 100vh; }
+
+  .exam-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .q-counter {
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+
+  .q-counter span { color: var(--accent); font-weight: 700; }
+
+  .score-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .score-badge .correct { color: var(--accent2); }
+  .score-badge .wrong { color: var(--danger); }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--surface2);
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.4s ease;
+  }
+
+  .timer-bar {
+    height: 4px;
+    background: var(--surface2);
+  }
+
+  .timer-fill {
+    height: 100%;
+    background: var(--accent2);
+    transition: width 1s linear;
+  }
+
+  .timer-fill.warning { background: var(--warning); }
+  .timer-fill.danger { background: var(--danger); }
+
+  .exam-body {
+    padding: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .topic-tag {
+    display: inline-block;
+    background: #1a2a4a;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+    border: 1px solid #1f6feb44;
+  }
+
+  .question-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    font-family: 'Merriweather', serif;
+    font-weight: 400;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .option-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.45;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface2);
+    transform: translateX(3px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    color: var(--text2);
+  }
+
+  .option-btn.correct-ans {
+    border-color: var(--correct-border);
+    background: var(--correct);
+    animation: correctFlash 0.4s ease;
+  }
+
+  .option-btn.correct-ans .option-letter {
+    background: var(--correct-border);
+    color: white;
+    border-color: var(--correct-border);
+  }
+
+  .option-btn.wrong-ans {
+    border-color: var(--wrong-border);
+    background: var(--wrong);
+    animation: wrongShake 0.4s ease;
+  }
+
+  .option-btn.wrong-ans .option-letter {
+    background: var(--wrong-border);
+    color: white;
+    border-color: var(--wrong-border);
+  }
+
+  .option-btn.show-correct {
+    border-color: var(--correct-border);
+    background: var(--correct);
+    opacity: 0.7;
+  }
+
+  .option-btn.show-correct .option-letter {
+    background: var(--correct-border);
+    color: white;
+    border-color: var(--correct-border);
+  }
+
+  @keyframes correctFlash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes wrongShake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* EXPLANATION BOX */
+  .explanation-box {
+    margin-top: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+    display: none;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .explanation-box.show { display: block; }
+
+  .exp-header {
+    padding: 0.7rem 1rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .exp-header.correct-head { background: #1a4a2e; color: var(--accent2); }
+  .exp-header.wrong-head { background: #4a1a1a; color: var(--danger); }
+
+  .exp-body {
+    background: var(--surface);
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text);
+    direction: rtl;
+    text-align: right;
+    font-family: 'Source Sans 3', sans-serif;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .exp-body strong { color: var(--accent); }
+
+  .next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.85rem;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+    display: none;
+  }
+
+  .next-btn:hover { background: var(--accent); color: var(--bg); }
+  .next-btn.show { display: block; }
+
+  /* RESULTS SCREEN */
+  #results {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background: radial-gradient(ellipse at 50% 0%, #1a2a4a 0%, #0d1117 60%);
+    text-align: center;
+  }
+
+  .results-emoji { font-size: 4rem; margin-bottom: 0.5rem; }
+
+  .results-title {
+    font-family: 'Merriweather', serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 6px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem auto;
+    background: var(--surface);
+  }
+
+  .score-circle .big-num {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .score-circle .out-of { font-size: 0.8rem; color: var(--text2); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    text-align: center;
+  }
+
+  .res-card .r-num { font-size: 1.4rem; font-weight: 700; }
+  .res-card .r-lbl { font-size: 0.72rem; color: var(--text2); margin-top: 0.2rem; }
+  .res-card.green .r-num { color: var(--accent2); }
+  .res-card.red .r-num { color: var(--danger); }
+  .res-card.blue .r-num { color: var(--accent); }
+
+  .grade-bar {
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: left;
+  }
+
+  .grade-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grade-row:last-child { border-bottom: none; }
+  .grade-row .grade-label { color: var(--text2); }
+  .grade-row .grade-val { font-weight: 600; }
+
+  .action-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .action-btn {
+    padding: 0.85rem;
+    border-radius: 10px;
+    border: 2px solid;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .action-btn.primary {
+    background: linear-gradient(135deg, #1f6feb, #58a6ff);
+    border-color: transparent;
+    color: white;
+  }
+
+  .action-btn.secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .action-btn:hover { transform: translateY(-2px); }
+
+  /* QUESTION MAP */
+  .q-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    max-width: 400px;
+    margin: 1rem auto;
+    justify-content: center;
+  }
+
+  .q-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .q-dot.c { background: var(--correct); border-color: var(--correct-border); color: var(--accent2); }
+  .q-dot.w { background: var(--wrong); border-color: var(--wrong-border); color: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-icon">🧬</div>
+  <h1>Pathophysiology<br>MCQ Exam</h1>
+  <p style="color:var(--text2); font-size:0.8rem;">Dr. Enaam Al-Taie</p>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">200</div><div class="lbl">Questions</div></div>
+    <div class="stat-card"><div class="num">4</div><div class="lbl">Choices Each</div></div>
+    <div class="stat-card"><div class="num">30s</div><div class="lbl">Per Question</div></div>
+  </div>
+
+  <div class="topics-list">
+    <h3>📚 Topics Covered</h3>
+    <div class="topic-item"><div class="topic-dot" style="background:#58a6ff"></div>Cell Adaptations (Hypertrophy, Atrophy, Hyperplasia, Metaplasia)</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#3fb950"></div>Cell Injury (Reversible & Irreversible)</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#e3b341"></div>Necrosis Types & Apoptosis</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#f85149"></div>Inflammation (Acute & Chronic)</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#bc8cff"></div>Vascular Changes & Mediators</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#ff7b72"></div>Granulomatous Inflammation</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#79c0ff"></div>Thyroid Disorders</div>
+    <div class="topic-item"><div class="topic-dot" style="background:#56d364"></div>Disorders in RBC (Anemia)</div>
+  </div>
+
+  <div class="mode-grid">
+    <button class="mode-btn selected" onclick="selectMode('exam')" id="mode-exam">
+      <span class="mode-icon">⏱️</span>
+      <div class="mode-name">Exam Mode</div>
+      <div class="mode-desc">30s timer per question</div>
+    </button>
+    <button class="mode-btn" onclick="selectMode('study')" id="mode-study">
+      <span class="mode-icon">📖</span>
+      <div class="mode-name">Study Mode</div>
+      <div class="mode-desc">No timer, learn freely</div>
+    </button>
+  </div>
+
+  <button class="start-btn" onclick="startExam()">🚀 Start Exam</button>
+</div>
+
+<!-- EXAM -->
+<div id="exam">
+  <div class="exam-header">
+    <div class="q-counter">Question <span id="qNum">1</span> / 200</div>
+    <div class="score-badge">
+      <span class="correct">✓ <span id="scoreC">0</span></span>
+      <span class="wrong">✗ <span id="scoreW">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0.5%"></div></div>
+  <div class="timer-bar" id="timerBar" style="display:none"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+
+  <div class="exam-body">
+    <div class="topic-tag" id="topicTag">Cell Adaptations</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options-list" id="optionsList"></div>
+    <div class="explanation-box" id="explanationBox">
+      <div class="exp-header" id="expHeader"></div>
+      <div class="exp-body" id="expBody"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="results-emoji" id="resultsEmoji">🏆</div>
+  <div class="results-title" id="resultsTitle">Exam Complete!</div>
+  <div id="resultsArabic" style="color:var(--text2);font-size:0.9rem;margin-bottom:0.5rem;direction:rtl"></div>
+
+  <div class="score-circle">
+    <div class="big-num" id="finalScore">0</div>
+    <div class="out-of">out of 200</div>
+  </div>
+
+  <div class="results-grid">
+    <div class="res-card green"><div class="r-num" id="totalCorrect">0</div><div class="r-lbl">✓ Correct</div></div>
+    <div class="res-card red"><div class="r-num" id="totalWrong">0</div><div class="r-lbl">✗ Wrong</div></div>
+    <div class="res-card blue"><div class="r-num" id="totalSkipped">0</div><div class="r-lbl">⏭ Skipped</div></div>
+  </div>
+
+  <div class="grade-bar">
+    <div class="grade-row"><span class="grade-label">Score Percentage</span><span class="grade-val" id="scorePercent">0%</span></div>
+    <div class="grade-row"><span class="grade-label">Grade</span><span class="grade-val" id="gradeText">-</span></div>
+    <div class="grade-row"><span class="grade-label">Performance</span><span class="grade-val" id="performText">-</span></div>
+  </div>
+
+  <div class="q-map" id="qMap"></div>
+
+  <div class="action-btns">
+    <button class="action-btn primary" onclick="restartExam()">🔄 Try Again</button>
+    <button class="action-btn secondary" onclick="reviewWrong()">📝 Review Wrong Answers</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ===== TOPIC 1: CELL ADAPTATIONS (Q1-30) =====
+  {topic:"Cell Adaptations",q:"What is the definition of cellular adaptation?",opts:["Irreversible changes in cell structure","Reversible changes in cells in response to environmental changes","Permanent damage to cellular organelles","Death of cells due to external stress"],correct:1,exp:"التكيف الخلوي هو <strong>تغييرات قابلة للعكس</strong> تحدث في الخلايا استجابةً للتغيرات البيئية. والنقطة المهمة هي أنه قابل للعكس - إذا زال الضغط، ترجع الخلية لحالتها الطبيعية."},
+  {topic:"Cell Adaptations",q:"Which of the following is NOT a type of cellular adaptation?",opts:["Hypertrophy","Atrophy","Hyperplasia","Necrosis"],correct:3,exp:"النخر (Necrosis) هو نوع من <strong>موت الخلايا</strong> وليس تكيفاً خلوياً. أنواع التكيف الخلوي هي: الضخامة، الضمور، فرط التنسج، والحؤول."},
+  {topic:"Cell Adaptations",q:"Hypertrophy is defined as:",opts:["Increase in the number of cells","Increase in the size of cells","Decrease in the size of cells","Change in cell type"],correct:1,exp:"الضخامة (Hypertrophy) = زيادة في <strong>حجم الخلايا</strong>. مثال سهل: عضلات bodybuilder تكبر حجماً لأن كل خلية عضلية تكبر، ليس لأن عددها يزيد."},
+  {topic:"Cell Adaptations",q:"Hypertrophy of skeletal muscle in bodybuilders is an example of:",opts:["Pathological hypertrophy","Physiological hypertrophy","Metaplasia","Hyperplasia"],correct:1,exp:"ضخامة العضلات عند لاعبي كمال الأجسام هي ضخامة <strong>فسيولوجية (طبيعية)</strong> - تحدث استجابةً لزيادة الحمل الوظيفي. أما الضخامة المرضية فمثالها ضخامة البطين الأيسر في ارتفاع ضغط الدم."},
+  {topic:"Cell Adaptations",q:"Enlargement of the left ventricle in hypertensive heart disease is an example of:",opts:["Physiological hypertrophy","Pathological hypertrophy","Hyperplasia","Atrophy"],correct:1,exp:"ضخامة البطين الأيسر في مرض القلب الناتج عن ارتفاع ضغط الدم هي ضخامة <strong>مرضية (Pathological)</strong> - تحدث بسبب مرض وليس استجابةً طبيعية."},
+  {topic:"Cell Adaptations",q:"Why can striated muscle cells only undergo hypertrophy (not hyperplasia)?",opts:["They have no nucleus","They have limited capacity to divide","They produce too much protein","They are permanently damaged"],correct:1,exp:"خلايا العضلة المخططة (القلبية والهيكلية) لديها <strong>قدرة محدودة على الانقسام</strong> في مرحلة البلوغ. لذلك عندما تحتاج لزيادة الإنتاج، تكبر حجماً فقط (Hypertrophy) ولا تستطيع أن تنقسم."},
+  {topic:"Cell Adaptations",q:"Hyperplasia is defined as:",opts:["Increase in size of cells","Decrease in number of cells","Increase in number of cells","Change in cell differentiation"],correct:2,exp:"فرط التنسج (Hyperplasia) = زيادة في <strong>عدد الخلايا</strong>. يختلف عن الضخامة التي هي زيادة في حجم الخلية. يحدث Hyperplasia في الخلايا القادرة على الانقسام."},
+  {topic:"Cell Adaptations",q:"Hyperplasia is usually caused by:",opts:["Ischemia","Hormonal stimulation","Viral infection","Toxic agents"],correct:1,exp:"فرط التنسج عادةً ما يكون مدفوعاً بـ<strong>التحفيز الهرموني</strong>. مثال: تكاثر الظهارة الغدية في الثدي خلال البلوغ والحمل بسبب الاستروجين."},
+  {topic:"Cell Adaptations",q:"After partial hepatectomy (liver resection), the remaining liver cells undergo:",opts:["Atrophy","Hyperplasia","Metaplasia","Necrosis"],correct:1,exp:"بعد استئصال جزء من الكبد، تبدأ الخلايا المتبقية بـ<strong>فرط التنسج</strong> (Hyperplasia) - تنقسم وتزيد عددها لاستعادة الكتلة الطبيعية للكبد. هذه قدرة تجديدية رائعة خاصة بالكبد!"},
+  {topic:"Cell Adaptations",q:"The enlargement of the uterus during pregnancy is due to:",opts:["Hyperplasia only","Hypertrophy only","Both hypertrophy and hyperplasia","Metaplasia"],correct:2,exp:"تضخم الرحم أثناء الحمل يحدث بـ<strong>كلا النوعين معاً</strong>: ضخامة (تكبر خلايا العضلة الملساء بسبب الاستروجين) + فرط تنسج (يزداد عدد الخلايا). هذا مثال جيد على التأثير المزدوج."},
+  {topic:"Cell Adaptations",q:"Atrophy is defined as:",opts:["Increase in cell size","Decrease in cell size","Change in cell type","Death of cells"],correct:1,exp:"الضمور (Atrophy) = <strong>انخفاض في حجم الخلايا</strong> مما يؤدي لانخفاض حجم العضو. الخلايا لا تموت في البداية، بل تصغر حجمها."},
+  {topic:"Cell Adaptations",q:"Which of the following is a cause of pathological atrophy?",opts:["Normal aging","Decreased workload (disuse)","Puberty","Pregnancy"],correct:1,exp:"<strong>قلة الاستخدام (Disuse)</strong> من أهم أسباب الضمور المرضي. مثال: عضلات الساق تضمر عند وضع الجبيرة لفترة طويلة. أما الشيخوخة الطبيعية فتُسبب ضموراً فسيولوجياً."},
+  {topic:"Cell Adaptations",q:"Metaplasia is defined as:",opts:["Reversible change in which one cell type is replaced by another","Irreversible change leading to cell death","Increase in cell size","Decrease in cell number"],correct:0,exp:"الحؤول (Metaplasia) = <strong>تحول قابل للعكس</strong> حيث يتحول نوع من الخلايا إلى نوع آخر. مثال: التدخين يحول الخلايا الأسطوانية الهدبية في القصبات إلى خلايا حرشفية."},
+  {topic:"Cell Adaptations",q:"What is the most common example of metaplasia in smokers?",opts:["Columnar to squamous metaplasia in bronchi","Squamous to columnar in stomach","Transitional to columnar in bladder","Cuboidal to columnar in kidney"],correct:0,exp:"المثال الكلاسيكي للحؤول: في القصبات الهوائية، <strong>الخلايا الأسطوانية الهدبية تتحول إلى خلايا حرشفية</strong> بسبب تهيج الدخان المستمر. هذا تكيف دفاعي لكنه يزيل وظيفة الأهداب الواقية."},
+  {topic:"Cell Adaptations",q:"Metaplasia is considered significant because it may progress to:",opts:["Atrophy","Hypertrophy","Dysplasia and malignancy","Necrosis"],correct:2,exp:"الحؤول خطير لأنه قد يتطور إلى <strong>خلل تنسج (Dysplasia)</strong> ثم إلى سرطان. لذلك المدخنون المزمنون يكونون أكثر عرضة لسرطان القصبات بسبب هذا التسلسل."},
+  {topic:"Cell Adaptations",q:"In physiologic hyperplasia, liver regeneration after partial resection starts mitotic activity within:",opts:["2 hours","12 hours","24 hours","48 hours"],correct:1,exp:"بعد استئصال جزء من الكبد، تبدأ النشاط التكاثري (Mitotic activity) في الخلايا المتبقية خلال <strong>12 ساعة</strong> من الاستئصال. هذا يدل على سرعة استجابة الكبد التجديدية."},
+  {topic:"Cell Adaptations",q:"Hypertrophy results in increased protein synthesis and:",opts:["Decreased organelle number","Increased size and number of intracellular organelles","Cell division","Programmed cell death"],correct:1,exp:"في الضخامة، زيادة الحمل الوظيفي → زيادة تخليق البروتين → <strong>زيادة حجم وعدد العضيات داخل الخلية</strong> (مثل الميتوكوندريا والريبوسومات) → زيادة حجم الخلية → زيادة حجم العضو."},
+  {topic:"Cell Adaptations",q:"Which adaptation occurs when normal epithelium is replaced by more resistant epithelium?",opts:["Hypertrophy","Atrophy","Metaplasia","Hyperplasia"],correct:2,exp:"<strong>الحؤول (Metaplasia)</strong> هو استبدال نوع خلوي بآخر أكثر مقاومة للتهيج. الجسم يحاول حماية نفسه لكن يفقد وظيفة الخلايا الأصلية."},
+  {topic:"Cell Adaptations",q:"Decreased workload, loss of innervation, diminished blood supply, and inadequate nutrition are all causes of:",opts:["Hypertrophy","Hyperplasia","Atrophy","Metaplasia"],correct:2,exp:"كلها أسباب للـ<strong>ضمور (Atrophy)</strong>. يمكن تذكرها بـ: قلة الاستخدام، فقدان التعصيب، قلة الإمداد الدموي، سوء التغذية - كلها تؤدي لتقلص حجم الخلايا."},
+  {topic:"Cell Adaptations",q:"The four main types of cellular adaptation are:",opts:["Necrosis, apoptosis, atrophy, metaplasia","Hypertrophy, atrophy, hyperplasia, metaplasia","Inflammation, repair, regeneration, fibrosis","Ischemia, hypoxia, oxidative stress, calcium overload"],correct:1,exp:"أنواع التكيف الخلوي الأربعة هي: <strong>الضخامة، الضمور، فرط التنسج، والحؤول</strong>. من السهل تذكرها بـ: H-A-H-M (Hypertrophy, Atrophy, Hyperplasia, Metaplasia)."},
+  {topic:"Cell Adaptations",q:"Pathological hyperplasia of the prostate (BPH) causes:",opts:["Increased urine output","Urinary obstruction","Kidney enlargement","Bladder atrophy"],correct:1,exp:"تضخم البروستاتا الحميد (BPH) هو مثال على فرط التنسج المرضي. يسبب <strong>انسداد مجرى البول</strong> لأن البروستاتا تحيط بالإحليل وضغطها يعيق خروج البول."},
+  {topic:"Cell Adaptations",q:"Hypertrophy and hyperplasia can occur together, as seen in:",opts:["Liver after partial resection only","Uterus during pregnancy","Skeletal muscle in athletes","Bone marrow in anemia"],correct:1,exp:"<strong>الرحم أثناء الحمل</strong> مثال مهم حيث يحدث الاثنان معاً: خلايا العضلة الملساء تكبر (Hypertrophy) وتزيد عددها (Hyperplasia) بتأثير الاستروجين."},
+  {topic:"Cell Adaptations",q:"Which cellular adaptation is considered potentially precancerous?",opts:["Hypertrophy","Physiological hyperplasia","Metaplasia","Atrophy"],correct:2,exp:"<strong>الحؤول (Metaplasia)</strong> يُعتبر حالة سابقة للسرطان لأنه يمكن أن يتطور إلى خلل تنسج ثم إلى ورم خبيث. لذلك مهم متابعة المدخنين وأصحاب الارتداد المريئي."},
+  {topic:"Cell Adaptations",q:"Cellular adaptation is triggered when:",opts:["Cells are permanently damaged","Cells are exposed to injurious agents that cause immediate death","Cells are exposed to stress that exceeds their normal physiologic range","Cells undergo genetic mutation"],correct:2,exp:"التكيف الخلوي يحدث عندما يكون الضغط <strong>خارج النطاق الفسيولوجي الطبيعي</strong> لكنه لا يكون قاتلاً. إذا كان الضغط شديداً جداً، تنتقل الخلية من التكيف إلى الإصابة والموت."},
+  {topic:"Cell Adaptations",q:"After removal of stress, an adapted cell can:",opts:["Never return to normal","Return to its original state","Undergo malignant transformation","Undergo necrosis"],correct:1,exp:"من أهم خصائص التكيف الخلوي أنه <strong>قابل للعكس</strong>. إذا زال مصدر الضغط، تعود الخلية لحالتها الطبيعية. هذا ما يميزه عن الإصابة الدائمة."},
+  {topic:"Cell Adaptations",q:"Glandular epithelial proliferation of female breast in puberty is an example of:",opts:["Pathological hyperplasia","Physiological hyperplasia","Metaplasia","Hypertrophy"],correct:1,exp:"تكاثر ظهارة الغدد في الثدي خلال البلوغ هو <strong>فرط تنسج فسيولوجي (Physiological Hyperplasia)</strong> بتحفيز هرموني طبيعي من الاستروجين."},
+  {topic:"Cell Adaptations",q:"The most important difference between hypertrophy and hyperplasia is:",opts:["Location of occurrence","Whether cell size or cell number increases","The type of stimulus","Duration of the adaptation"],correct:1,exp:"الفرق الجوهري: <strong>الضخامة = زيادة حجم الخلية</strong>، <strong>فرط التنسج = زيادة عدد الخلايا</strong>. كلاهما يؤدي لزيادة حجم العضو لكن بآلية مختلفة."},
+  {topic:"Cell Adaptations",q:"In which cell types does hypertrophy occur as the primary response to increased demand?",opts:["Cells with high regenerative capacity","Cells with limited capacity to divide (e.g., cardiac and skeletal muscle)","Stem cells","Rapidly dividing epithelial cells"],correct:1,exp:"الضخامة هي الاستجابة الرئيسية في <strong>الخلايا ذات القدرة المحدودة على الانقسام</strong> كخلايا القلب والعضلات الهيكلية. هذه الخلايا لا تستطيع الزيادة في عددها فتزيد في حجمها."},
+  {topic:"Cell Adaptations",q:"Squamous metaplasia in the bronchi of smokers is:",opts:["More resistant to irritants but loses ciliary function","Less resistant to irritants but preserves ciliary function","Completely normal adaptive response with no consequences","Irreversible and leads directly to cancer"],correct:0,exp:"الحؤول الحرشفي في القصبات <strong>أكثر مقاومة للتهيج</strong> (لذلك يعتبره الجسم تكيفاً) لكنه <strong>يفقد وظيفة الأهداب</strong> الضرورية لتنظيف مجرى الهواء، مما يزيد خطر العدوى والسرطان."},
+  {topic:"Cell Adaptations",q:"What happens to cells in the 'adapted cell' state when stress is removed?",opts:["They remain enlarged permanently","They undergo necrosis","They can recover to normal state","They become cancerous"],correct:2,exp:"الخلية المتكيفة يمكنها <strong>العودة لحالتها الطبيعية</strong> عند إزالة الضغط - هذه الخصيصة الأساسية للتكيف أنه قابل للعكس. أما الإصابة الدائمة فلا يمكن عكسها."},
+
+  // ===== TOPIC 2: CELL INJURY - CAUSES & MECHANISMS (Q31-55) =====
+  {topic:"Cell Injury",q:"What is homeostasis in relation to cells?",opts:["Cell division","The constant adjustment of cell structure and function to accommodate changing demands","Permanent alteration of cell DNA","The process of cell death"],correct:1,exp:"التوازن الخلوي (Homeostasis) هو <strong>قدرة الخلية على التكيف المستمر</strong> في بنيتها ووظيفتها للتعامل مع المتطلبات المتغيرة والضغوط الخارجية. عندما يفشل هذا التوازن تبدأ الإصابة الخلوية."},
+  {topic:"Cell Injury",q:"When a cell is exposed to an injurious agent, which is NOT a possible outcome?",opts:["The cell may adapt","The cell may acquire reversible injury","The cell may die","The cell may undergo hypertrophy permanently without any risk"],correct:3,exp:"النتائج الممكنة لتعرض الخلية لعامل مؤذٍ هي ثلاثة: تكيف، إصابة قابلة للعكس، أو موت. <strong>لا توجد ضخامة دائمة بدون خطر</strong> - كل التكيفات لها حدود وقد تنتقل للإصابة."},
+  {topic:"Cell Injury",q:"The most important cause of cell injury is:",opts:["Genetic defects","Hypoxia (oxygen deficiency)","Nutritional imbalances","Physical agents"],correct:1,exp:"<strong>نقص الأكسجين (Hypoxia)</strong> هو أهم وأكثر أسباب إصابة الخلايا شيوعاً. الخلايا تعتمد على الأكسجين لإنتاج ATP الضروري لكل وظائفها الحيوية."},
+  {topic:"Cell Injury",q:"Which of the following causes hypoxia?",opts:["Excess oxygen","Ischemia (reduced blood flow)","Increased ATP production","Excess nutrients"],correct:1,exp:"<strong>نقص الإمداد الدموي (Ischemia)</strong> يسبب نقص الأكسجين لأن الدم هو الناقل للأكسجين. أسباب أخرى لنقص الأكسجين: فقر الدم، تسمم CO، أمراض الرئة."},
+  {topic:"Cell Injury",q:"The most important mechanisms of cell injury include all EXCEPT:",opts:["ATP depletion","Mitochondrial damage","Increased intracellular calcium","Increased ATP production"],correct:3,exp:"الآليات الرئيسية لإصابة الخلايا هي: <strong>استنزاف ATP، تلف الميتوكوندريا، زيادة الكالسيوم داخل الخلية، تلف غشاء الخلية، تلف الحمض النووي</strong>. زيادة ATP تعني خلية سليمة لا مصابة!"},
+  {topic:"Cell Injury",q:"ATP depletion in cells leads to:",opts:["Enhanced cell function","Failure of sodium-potassium pump and cell swelling","Increased mitochondrial activity","Enhanced protein synthesis"],correct:1,exp:"نضوب ATP يسبب <strong>فشل مضخة الصوديوم-البوتاسيوم</strong> → تراكم الصوديوم داخل الخلية → دخول الماء → <strong>انتفاخ الخلية</strong> (أول علامة على الإصابة القابلة للعكس)."},
+  {topic:"Cell Injury",q:"Increased intracellular calcium level in injured cells activates:",opts:["ATP production enzymes","Destructive enzymes including phospholipases and proteases","DNA repair mechanisms","Antioxidant enzymes"],correct:1,exp:"زيادة الكالسيوم داخل الخلية تنشط <strong>إنزيمات مدمرة</strong>: الفسفوليبازات (تدمر أغشية الخلية)، البروتيازات (تدمر البروتينات)، وإنزيمات أخرى - وهذا يفسر لماذا يعتبر الكالسيوم مساراً مشتركاً للإصابة."},
+  {topic:"Cell Injury",q:"Free radicals cause cell injury by:",opts:["Inhibiting cell division","Peroxidation of lipids, cross-linking of proteins, and DNA damage","Increasing ATP production","Enhancing membrane stability"],correct:1,exp:"الجذور الحرة تسبب إصابة خلوية عبر: <strong>أكسدة الدهون (Lipid peroxidation)</strong> في أغشية الخلايا، تشابك وتلف البروتينات، وإلحاق الأذى بالحمض النووي."},
+  {topic:"Cell Injury",q:"Mitochondrial damage in cell injury leads to:",opts:["Increased energy production","Decreased ATP production and initiation of apoptosis","Enhanced cellular repair","Increased glucose utilization"],correct:1,exp:"تلف الميتوكوندريا → <strong>انخفاض إنتاج ATP</strong> (لأنها محطة إنتاج الطاقة) + إطلاق Cytochrome C الذي يبدأ مسار <strong>موت الخلية المبرمج (Apoptosis).</strong>"},
+  {topic:"Cell Injury",q:"Cell membrane damage in cell injury can result from:",opts:["Excessive ATP","Extremes of temperature, toxins, or indirect damage from hypoxia","Increased protein synthesis","Normal cellular aging only"],correct:1,exp:"تلف غشاء الخلية يمكن أن يكون: <strong>مباشراً</strong> (درجات الحرارة القصوى، السموم، الفيروسات) أو <strong>غير مباشر</strong> (نقص الأكسجين → نشاط الجذور الحرة → تلف الغشاء)."},
+  {topic:"Cell Injury",q:"The outcome of cell injury depends on:",opts:["Only the type of injurious agent","Only the duration of injury","The nature, severity, duration of injury AND the type of cell","Only genetic factors"],correct:2,exp:"نتيجة الإصابة الخلوية تعتمد على عاملين رئيسيين: <strong>العامل المؤذي</strong> (نوعه، شدته، مدته) + <strong>نوع الخلية</strong> (بعض الخلايا أكثر مقاومة من غيرها). مثلاً: الخلايا العصبية أكثر حساسية لنقص الأكسجين من الخلايا العضلية."},
+  {topic:"Cell Injury",q:"Reversible cell injury is characterized by:",opts:["Permanent nuclear damage","Cell swelling and fatty change","Karyolysis and karyorrhexis","Ghost cells"],correct:1,exp:"الإصابة القابلة للعكس تتميز بـ: <strong>انتفاخ الخلية (Cell swelling)</strong> وهو أول علامة، + <strong>التغير الدهني (Fatty change)</strong> وهو تراكم الدهون داخل الخلية. هذه التغييرات تختفي إذا أزيل سبب الإصابة."},
+  {topic:"Cell Injury",q:"Cell swelling (the earliest sign of reversible injury) occurs due to:",opts:["Increased ATP production","Failure of the Na+/K+ ATPase pump","Increased protein synthesis","Enhanced mitochondrial activity"],correct:1,exp:"انتفاخ الخلية (أولى علامات الإصابة) يحدث بسبب <strong>فشل مضخة Na+/K+ ATPase</strong> (بسبب نقص ATP) → تراكم الصوديوم داخل الخلية → دخول الماء بالأسموزية → انتفاخ."},
+  {topic:"Cell Injury",q:"Which finding indicates irreversible cell injury?",opts:["Cell swelling","Fatty change","Pyknosis, karyorrhexis, or karyolysis","Ribosome detachment"],correct:2,exp:"التغييرات النووية <strong>بايكنوسيس (Pyknosis)</strong> = انكماش النواة، <strong>كاريوريكسيس (Karyorrhexis)</strong> = تفتت النواة، <strong>كاريوليسيس (Karyolysis)</strong> = ذوبان النواة - هذه تدل على إصابة لا رجعة منها."},
+  {topic:"Cell Injury",q:"Fatty change (steatosis) in reversible cell injury is most commonly seen in:",opts:["Brain cells","Liver cells","Cardiac muscle","Kidney tubular cells"],correct:1,exp:"التغير الدهني (Steatosis) يُرى أكثر ما يُرى في <strong>خلايا الكبد</strong> (Hepatocytes). الكبد هو المسؤول عن استقلاب الدهون، وعند تضرره تتراكم الدهون فيه."},
+  {topic:"Cell Injury",q:"The cell injury response that follows after cell death is:",opts:["Adaptation","Apoptosis","Necrosis","Regeneration"],correct:2,exp:"عندما تموت الخلية بسبب تلف خارجي ومستمر، النتيجة هي <strong>النخر (Necrosis)</strong>. أما الاستجابة الداخلية المبرمجة لموت الخلية فهي الموت الخلوي المبرمج (Apoptosis)."},
+  {topic:"Cell Injury",q:"Which of the following is a chemical cause of cell injury?",opts:["Ionizing radiation","Carbon monoxide poisoning","Extreme cold","Mechanical trauma"],correct:1,exp:"<strong>تسمم أول أكسيد الكربون (CO)</strong> مثال على إصابة خلوية كيميائية. CO يرتبط بالهيموجلوبين بدلاً من الأكسجين مما يسبب نقص الأكسجين في الأنسجة."},
+  {topic:"Cell Injury",q:"Genetic defects as a cause of cell injury include:",opts:["Infections","Enzymatic deficiencies and accumulation of damaged DNA","Physical trauma","Nutritional deficiency"],correct:1,exp:"العيوب الجينية تسبب إصابة خلوية عبر: <strong>نقص الإنزيمات</strong> (يمنع العمليات الحيوية) أو <strong>تراكم الحمض النووي التالف</strong> (يسبب خلل وظيفي أو سرطاناً)."},
+  {topic:"Cell Injury",q:"In the pathogenesis of ischemic cell injury, the sequence begins with:",opts:["Calcium influx","Reduced oxidative phosphorylation and ATP depletion","Membrane damage","DNA damage"],correct:1,exp:"تسلسل إصابة نقص الإمداد الدموي: نقص الأكسجين → <strong>انخفاض الفسفرة التأكسدية وانخفاض ATP</strong> → فشل المضخات الأيونية → تراكم الصوديوم والكالسيوم → انتفاخ الخلية → تلف الغشاء → موت الخلية."},
+  {topic:"Cell Injury",q:"The role of reactive oxygen species (ROS) in cell injury includes:",opts:["Enhancing mitochondrial function","Lipid peroxidation of cell membranes and DNA damage","Stimulating protein synthesis","Increasing ATP production"],correct:1,exp:"أنواع الأكسجين التفاعلي (ROS) / الجذور الحرة تسبب إصابة خلوية عبر: <strong>تأكسد الدهون في الأغشية</strong> (يكسر سلامة الغشاء) + <strong>تلف الحمض النووي</strong> (طفرات)."},
+  {topic:"Cell Injury",q:"Calcium homeostasis in normal cells is maintained at:",opts:["Equal levels inside and outside the cell","Very low intracellular levels (0.1 μM) vs high extracellular (1.3 mM)","High intracellular levels","Levels equal to sodium"],correct:1,exp:"التوازن الطبيعي للكالسيوم: <strong>تركيز منخفض جداً داخل الخلية (0.1 μM)</strong> مقارنةً بالخارج (1.3 mM). هذا الفارق الضخم يعني أن أي فتح في الغشاء سيسمح بدخول كميات كبيرة تنشط الإنزيمات المدمرة."},
+  {topic:"Cell Injury",q:"Increased intracellular calcium can result from cell membrane damage through:",opts:["Decreased protein synthesis","Increased permeability allowing calcium influx","Enhanced DNA repair","Increased ATP synthesis"],correct:1,exp:"تلف غشاء الخلية → <strong>زيادة النفاذية</strong> → دخول الكالسيوم من خارج الخلية (تركيزه أعلى بكثير خارجياً) → تنشيط الإنزيمات المدمرة. هذا ما يفسر لماذا يكون تلف الغشاء مدمراً جداً."},
+  {topic:"Cell Injury",q:"Reversible cell injury can progress to irreversible injury if:",opts:["The cell adapts successfully","The injurious stimulus persists or is severe enough","ATP production increases","Antioxidants are available"],correct:1,exp:"الإصابة القابلة للعكس تتحول إلى إصابة غير قابلة للعكس إذا <strong>استمر العامل المؤذي أو كان شديداً بما يكفي</strong> لتجاوز قدرة الخلية على الإصلاح."},
+  {topic:"Cell Injury",q:"Which morphological change in the nucleus indicates cell death?",opts:["Nuclear enlargement","Increased nucleolar activity","Pyknosis (nuclear shrinkage and condensation)","Increased chromatin activity"],correct:2,exp:"<strong>بايكنوسيس (Pyknosis)</strong> = تكثف وانكماش الكروماتين في النواة → أول علامة على موت الخلية. يمكن تذكر التسلسل: P→K→L (Pyknosis→Karyorrhexis→Karyolysis) = تكثف → تفتت → ذوبان."},
+
+  // ===== TOPIC 3: NECROSIS (Q56-85) =====
+  {topic:"Necrosis & Apoptosis",q:"Necrosis is defined as:",opts:["Programmed cell death","Pathological cell death caused by progressive enzymatic degradation of lethally injured cells","Cell adaptation to stress","A type of cellular hypertrophy"],correct:1,exp:"النخر (Necrosis) هو <strong>موت الخلية المرضي</strong> الناتج عن تدمر إنزيمي تدريجي للخلايا التي تعرضت لإصابة قاتلة. يختلف عن الموت الخلوي المبرمج (Apoptosis) الذي هو موت منظم ومتحكم فيه."},
+  {topic:"Necrosis & Apoptosis",q:"How many types of necrosis are described in this course?",opts:["3","4","5","6"],correct:2,exp:"يوجد <strong>5 أنواع</strong> من النخر: النخر التخثري، النخر التذويبي، النخر الدهني، النخر الجبني، والنخر الغنغريني. كل نوع له مظهر خاص يعكس آلية الوفاة."},
+  {topic:"Necrosis & Apoptosis",q:"Coagulative necrosis is most commonly caused by:",opts:["Bacterial infections","Ischemia (hypoxia) and free radicals","Strong acids or alkalis","Fat necrosis"],correct:1,exp:"النخر التخثري (Coagulative necrosis) يحدث بشكل رئيسي بسبب <strong>نقص الإمداد الدموي (Ischemia)</strong> والجذور الحرة. البروتينات تتخثر مع الحفاظ على شكل الأنسجة - مثل احتشاء القلب."},
+  {topic:"Necrosis & Apoptosis",q:"In coagulative necrosis, the microscopic appearance shows:",opts:["Complete liquefaction of tissue","Preservation of cell outlines with loss of nuclei - 'ghost cells'","Cheese-like appearance","Fat globules"],correct:1,exp:"في النخر التخثري، تتخثر البروتينات الخلوية وتحفظ شكل الخلية لكن تختفي النواة → تسمى <strong>'Ghost cells' (خلايا شبحية)</strong>. هذا مظهر مميز لاحتشاء القلب والكلية."},
+  {topic:"Necrosis & Apoptosis",q:"Liquefactive necrosis is characterized by:",opts:["Preservation of tissue architecture","Complete digestion of dead tissue resulting in liquid residue","Cheese-like consistency","Calcium deposits"],correct:1,exp:"النخر التذويبي يتميز بـ<strong>هضم كامل للنسيج الميت</strong> → تكون سائل أو شبه سائل. يحدث في الدماغ بعد السكتة الدماغية، وفي التقيحات البكتيرية (القيح = خلايا بيضاء ميتة + نسيج مهضوم)."},
+  {topic:"Necrosis & Apoptosis",q:"Liquefactive necrosis in the CNS is caused by:",opts:["Tuberculosis","Ischemia in brain tissue","Strong acids","Fat digestion"],correct:1,exp:"في الجهاز العصبي المركزي، نقص الإمداد الدموي (السكتة الدماغية) يسبب <strong>نخراً تذويبياً</strong> (وليس تخثرياً) لأن أنسجة الدماغ غنية بالإنزيمات الهضمية الذاتية."},
+  {topic:"Necrosis & Apoptosis",q:"Caseous necrosis is characteristically seen in:",opts:["Myocardial infarction","Tuberculosis","Bacterial abscesses","Fat tissue injury"],correct:1,exp:"النخر الجبني (Caseous necrosis) مرتبط بشكل كلاسيكي بـ<strong>مرض السل (Tuberculosis)</strong>. يبدو كالجبن الأبيض - مزيج بين التخثر والتذويب + تفاعل مناعي خاص ضد المتفطرة."},
+  {topic:"Necrosis & Apoptosis",q:"Caseous necrosis appears grossly as:",opts:["Red, firm tissue","White, cheese-like, friable material","Clear liquid","Brown, pigmented tissue"],correct:1,exp:"النخر الجبني يبدو عيانياً كـ<strong>مادة بيضاء هشة تشبه الجبن</strong> (Cheese-like). هذا المظهر المميز هو ما أعطاه اسمه (Caseous = جبني)."},
+  {topic:"Necrosis & Apoptosis",q:"Fat necrosis is caused by:",opts:["Ischemia","Release of pancreatic lipases that digest fat","Tuberculosis infection","Viral infection"],correct:1,exp:"النخر الدهني يحدث بسبب <strong>إطلاق الليبازات البنكرياسية</strong> التي تهضم الأنسجة الدهنية. يُرى عادةً في التهاب البنكرياس الحاد حين تتسرب إنزيمات البنكرياس للخارج."},
+  {topic:"Necrosis & Apoptosis",q:"In fat necrosis, the digested fatty acids combine with calcium to form:",opts:["Amyloid","Calcium soap (saponification)","Fibrin","Collagen"],correct:1,exp:"في النخر الدهني، الأحماض الدهنية المحررة + الكالسيوم → تكوين <strong>صابون الكالسيوم (Saponification)</strong>. هذه البقع الطباشيرية البيضاء مميزة لالتهاب البنكرياس الحاد وتظهر كتكلسات."},
+  {topic:"Necrosis & Apoptosis",q:"Gangrenous necrosis is:",opts:["A distinct pathological type of necrosis","Coagulative necrosis that has become infected","A type of fat necrosis","Caseous necrosis of limbs"],correct:1,exp:"الغنغرينا (Gangrenous necrosis) هي في الحقيقة <strong>نخر تخثري أصيب بعدوى بكتيرية</strong> (بشكل رئيسي بكتيريا لاهوائية). ليست نوعاً مستقلاً من الناحية النسيجية بل هي وصف سريري."},
+  {topic:"Necrosis & Apoptosis",q:"Wet gangrene differs from dry gangrene in that:",opts:["Wet gangrene has no infection","Wet gangrene has superimposed liquefactive necrosis due to infection","Dry gangrene is more dangerous","Dry gangrene occurs only in internal organs"],correct:1,exp:"الغنغرينا الرطبة: نخر تخثري + <strong>عدوى بكتيرية → نخر تذويبي إضافي</strong>. الغنغرينا الجافة: نخر تخثري فقط بدون عدوى بكتيرية كبيرة. الرطبة أخطر لأنها قد تسبب تسمم الدم."},
+  {topic:"Necrosis & Apoptosis",q:"Apoptosis differs from necrosis in that apoptosis is:",opts:["Always pathological","Programmed, controlled cell death without inflammation","More destructive to surrounding tissue","Caused only by external agents"],correct:1,exp:"الموت الخلوي المبرمج (Apoptosis) يختلف عن النخر في أنه <strong>موت منظم ومبرمج لا يسبب التهاباً</strong>. يُستخدم لإزالة الخلايا غير المرغوب فيها (كالخلايا الجنينية الزائدة أو الخلايا المتضررة DNA)."},
+  {topic:"Necrosis & Apoptosis",q:"Which type of necrosis is most common in myocardial infarction?",opts:["Liquefactive","Caseous","Coagulative","Fat necrosis"],correct:2,exp:"احتشاء عضلة القلب (Myocardial Infarction) يُظهر <strong>نخراً تخثرياً (Coagulative Necrosis)</strong>. تتخثر بروتينات الخلايا العضلية القلبية وتحتفظ ببنيتها كـ'Ghost cells'."},
+  {topic:"Necrosis & Apoptosis",q:"The cytoplasm in coagulative necrosis tells you the HOW cells died. In this type, cells died due to:",opts:["Strong acids or alkalis","Neutrophil action","Hypoxia and free radicals leading to protein denaturation","Lipase activity"],correct:2,exp:"في النخر التخثري، الخلايا ماتت بسبب <strong>نقص الأكسجين والجذور الحرة</strong> → تخثر (Denaturation) البروتينات الهيكلية والإنزيمية مع الحفاظ على هيكل الخلية كـ'صورة شبح'."},
+  {topic:"Necrosis & Apoptosis",q:"Neutrophils ('pus') causing digestion of dead tissue is an example of:",opts:["Coagulative necrosis","Liquefactive necrosis","Fat necrosis","Caseous necrosis"],correct:1,exp:"العدلات (Neutrophils) تحتوي على إنزيمات هضمية قوية. عندما تتجمع في موقع العدوى البكتيرية وتموت، تطلق هذه الإنزيمات التي <strong>تهضم النسيج الميت → نخر تذويبي (خراج/قيح)</strong>."},
+  {topic:"Necrosis & Apoptosis",q:"Which type of necrosis does NOT preserve cell outlines?",opts:["Coagulative necrosis","Fat necrosis","Liquefactive necrosis","Gangrenous necrosis"],correct:2,exp:"<strong>النخر التذويبي</strong> هو النوع الوحيد الذي يدمر بنية الأنسجة كلياً دون أن يحفظ حدود الخلايا. في النخر التخثري، تبقى 'Ghost cells' تدل على شكل الخلايا الأصلية."},
+  {topic:"Necrosis & Apoptosis",q:"In apoptosis, the cell is characterized by:",opts:["Swelling and membrane rupture","Shrinkage, condensation of chromatin, and formation of apoptotic bodies","Inflammation and destruction of surrounding cells","Random DNA degradation"],correct:1,exp:"في الموت الخلوي المبرمج (Apoptosis): الخلية <strong>تتقلص وتتكثف نواتها</strong> ثم تتفتت إلى 'أجسام موت خلوي (Apoptotic bodies)' يبتلعها البلاعم - كل هذا بدون التهاب."},
+  {topic:"Necrosis & Apoptosis",q:"Apoptosis is activated by:",opts:["Random cell injury","Intrinsic (mitochondrial) and extrinsic (death receptor) pathways","Only viral infections","Only DNA damage"],correct:1,exp:"الموت الخلوي المبرمج له مسارين: <strong>الداخلي (عبر الميتوكوندريا)</strong> - عند تلف الحمض النووي أو ضغط التأكسد، و<strong>الخارجي (عبر مستقبلات الموت)</strong> - عند تنشيطه بواسطة خلايا المناعة."},
+  {topic:"Necrosis & Apoptosis",q:"Which cells characteristically show caseous necrosis?",opts:["Neurons in stroke","Myocardial cells in infarction","Macrophage-rich granulomas in tuberculosis","Fat cells in pancreatitis"],correct:2,exp:"النخر الجبني يُرى في <strong>الورام الحبيبي الغني بالبلاعم في السل</strong>. تموت خلايا الورام الحبيبي بطريقة مميزة تنتج مادة بيضاء تشبه الجبن."},
+  {topic:"Necrosis & Apoptosis",q:"Saponification in fat necrosis involves:",opts:["Only triglycerides","Fatty acids combining with calcium to form chalky-white deposits","Protein coagulation","Liquefaction of fat"],correct:1,exp:"الصبنة (Saponification) = <strong>الأحماض الدهنية + الكالسيوم → ترسبات بيضاء طباشيرية</strong>. هذا يحدث في الأنسجة المحيطة بالبنكرياس المتهاب ويمكن رؤيته في الصور الشعاعية كبقع كلسية."},
+  {topic:"Necrosis & Apoptosis",q:"The main difference between reversible and irreversible cell injury is:",opts:["The type of injurious agent","The ability of the cell to recover when the stimulus is removed","The size of the cell","The location in the body"],correct:1,exp:"الفرق الجوهري: في الإصابة القابلة للعكس، <strong>إذا أزيل السبب ترجع الخلية لطبيعتها</strong>. في الإصابة غير القابلة للعكس، الخلية لا ترجع حتى لو أزيل السبب - لأن الضرر تجاوز نقطة اللاعودة."},
+  {topic:"Necrosis & Apoptosis",q:"The 'point of no return' in cell injury refers to:",opts:["When the cell first encounters the injurious agent","When intracellular changes become irreversible even if the stimulus is removed","When inflammation begins","When DNA replication stops"],correct:1,exp:"'نقطة اللاعودة' هي اللحظة التي <strong>تصبح فيها التغييرات داخل الخلية لا رجعة فيها</strong> حتى لو أُزيل السبب. قبلها: الخلية تتعافى. بعدها: الخلية ستموت بغض النظر عن الظروف."},
+  {topic:"Necrosis & Apoptosis",q:"Myelin figures seen in cell injury represent:",opts:["Normal myelin in neurons","Degraded phospholipids derived from damaged cellular membranes","A type of calcification","Protein aggregates"],correct:1,exp:"أشكال المايلين (Myelin figures) في الإصابة الخلوية تمثل <strong>الفوسفوليبيدات المتحللة من أغشية الخلايا التالفة</strong>. تُرى في الميكروسكوب الإلكتروني كطبقات لولبية مميزة."},
+  {topic:"Necrosis & Apoptosis",q:"Large densities in irreversibly injured cells represent:",opts:["Increased nucleoli","Amorphous calcium deposits in mitochondria","Increased ribosomes","Glycogen accumulation"],correct:1,exp:"'الكثافات الكبيرة' (Large densities) في الميتوكوندريا تمثل <strong>ترسبات كالسيوم غير منتظمة</strong> - علامة على الإصابة الخلوية غير القابلة للعكس وتدل على فشل التحكم في الكالسيوم."},
+  {topic:"Necrosis & Apoptosis",q:"Defects in cell membranes seen in irreversible injury result from:",opts:["Increased protein synthesis","Progressive loss of phospholipids and cytoskeletal damage","Increased mitochondrial activity","Enhanced DNA repair"],correct:1,exp:"عيوب الغشاء في الإصابة غير القابلة للعكس تنتج من: <strong>فقدان تدريجي للفوسفوليبيدات</strong> (بفعل الفسفوليبازات المنشطة بالكالسيوم) + تلف الهيكل الخلوي الداعم للغشاء."},
+
+  // ===== TOPIC 4: ACUTE INFLAMMATION (Q86-120) =====
+  {topic:"Acute Inflammation",q:"Inflammation is defined as:",opts:["A type of cell injury","The reaction of vascularized tissue to injury, involving a complex series of reactions","A type of cellular adaptation","The process of tissue fibrosis"],correct:1,exp:"الالتهاب هو <strong>استجابة الأنسجة الوعائية للإصابة</strong>، يتضمن سلسلة معقدة من التفاعلات الوعائية والخلوية. هدفه حماية الجسم وإزالة العامل المؤذي وبدء الإصلاح."},
+  {topic:"Acute Inflammation",q:"The 5 cardinal signs of acute inflammation are:",opts:["Pain, fever, swelling, redness, loss of function","Fever, cough, fatigue, weight loss, night sweats","Pain, pallor, pulselessness, paresthesia, paralysis","Swelling, discharge, warmth, pain, itching"],correct:0,exp:"العلامات الكلاسيكية الخمس للالتهاب الحاد: <strong>الألم (Dolor)، الحمى (Calor)، التورم (Tumor)، الاحمرار (Rubor)، وفقدان الوظيفة (Functio laesa)</strong>. تحدث بسبب التغيرات الوعائية والخلوية."},
+  {topic:"Acute Inflammation",q:"The vascular changes in acute inflammation include:",opts:["Vasoconstriction followed by vasodilation","Only vasoconstriction","Only vasodilation","No vascular changes occur"],correct:0,exp:"التغيرات الوعائية في الالتهاب الحاد: <strong>تضيق وعائي مؤقت أولاً</strong> (لثوانٍ فقط) ثم <strong>توسع وعائي</strong> (Vasodilation) يسبب احتقاناً وزيادة تدفق الدم → يفسر الاحمرار والحرارة."},
+  {topic:"Acute Inflammation",q:"Which cells are the FIRST to arrive at the site of acute inflammation?",opts:["Macrophages","Lymphocytes","Neutrophils (PMNs)","Eosinophils"],correct:2,exp:"<strong>العدلات (Neutrophils/PMNs)</strong> هي أولى الخلايا التي تصل لموقع الالتهاب الحاد (خلال ساعات). هي خط الدفاع الأول ضد العدوى البكتيرية، وتُستبدل تدريجياً بالبلاعم."},
+  {topic:"Acute Inflammation",q:"The process by which leukocytes migrate from blood vessels to tissue is called:",opts:["Phagocytosis","Chemotaxis","Diapedesis (Emigration)","Opsonization"],correct:2,exp:"الديابيديسيس أو الهجرة (Diapedesis/Emigration) = <strong>خروج الكريات البيضاء من الأوعية الدموية إلى الأنسجة</strong> عبر الفجوات بين الخلايا البطانية. يسبقه الالتصاق بجدار الوعاء."},
+  {topic:"Acute Inflammation",q:"Chemotaxis is defined as:",opts:["The process of engulfing bacteria","Directed movement of leukocytes towards a chemical stimulus","The release of chemical mediators","The killing of bacteria inside phagocytes"],correct:1,exp:"الكيموتاكسيس = <strong>الحركة الاتجاهية للكريات البيضاء نحو المنبه الكيميائي</strong>. الكريات البيضاء 'تشم' تركيزات متزايدة من المواد الكيميائية وتتحرك نحوها."},
+  {topic:"Acute Inflammation",q:"Which of the following is an important chemical mediator of acute inflammation?",opts:["Insulin","Histamine","Thyroxine","Cortisol"],correct:1,exp:"<strong>الهيستامين</strong> هو من أهم وسائط الالتهاب الحاد. يُطلق من الخلايا البدينة (Mast cells) وتسبب توسع الأوعية وزيادة نفاذيتها - وهو سبب أعراض الحساسية."},
+  {topic:"Acute Inflammation",q:"Increased vascular permeability in acute inflammation causes:",opts:["Vasoconstriction","Edema (fluid accumulation in tissue)","Decreased leukocyte migration","Reduced exudate formation"],correct:1,exp:"زيادة نفاذية الأوعية → خروج البروتينات والسوائل من الدم إلى الأنسجة → <strong>الوذمة (Edema)</strong>. هذا يفسر التورم الذي نراه في مناطق الالتهاب."},
+  {topic:"Acute Inflammation",q:"In acute inflammation, neutrophils are replaced after 24-48 hours by:",opts:["Eosinophils","Basophils","Macrophages (monocytes)","Plasma cells"],correct:2,exp:"بعد 24-48 ساعة من بدء الالتهاب الحاد، <strong>البلاعم (الناتجة من المونوسيتات)</strong> تحل محل العدلات. البلاعم أقوى في تنظيف الحطام الخلوي والتعامل مع الكائنات الدقيقة المستمرة."},
+  {topic:"Acute Inflammation",q:"The main function of neutrophils in acute inflammation is:",opts:["Antibody production","Phagocytosis and killing of bacteria","Fibrosis and scar formation","Antigen presentation"],correct:1,exp:"الوظيفة الرئيسية للعدلات: <strong>البلعمة وقتل البكتيريا</strong>. تستخدم آليتين: داخل الجسيم البالع (Phagolysosome) + خارج الخلية عبر الأكسجين التفاعلي والإنزيمات."},
+  {topic:"Acute Inflammation",q:"Which mechanism causes the redness and heat in acute inflammation?",opts:["Increased vascular permeability","Vasodilation and increased blood flow","Leukocyte emigration","Chemical mediator release"],correct:1,exp:"<strong>التوسع الوعائي وزيادة تدفق الدم</strong> يفسران الاحمرار (Rubor) والحرارة (Calor). المزيد من الدم الدافئ يصل للمنطقة المصابة → احمرار ودفء."},
+  {topic:"Acute Inflammation",q:"Rolling of leukocytes along the endothelium is mediated by:",opts:["Integrins","Selectins","ICAM-1","Fibronectin"],correct:1,exp:"<strong>السيليكتينات (Selectins)</strong> تتوسط 'دحرجة' الكريات البيضاء على سطح البطانة. هذه الخطوة الأولى في التصاق الكريات البيضاء بالبطانة قبل الهجرة للأنسجة."},
+  {topic:"Acute Inflammation",q:"Firm adhesion of leukocytes to endothelium is mediated by:",opts:["Selectins","Integrins","Cytokines only","Histamine"],correct:1,exp:"<strong>الإنتيغرينات (Integrins)</strong> تتوسط الالتصاق الثابت للكريات البيضاء بالبطانة. تتفاعل مع جزيئات ICAM-1 على البطانة. هذا ضروري قبل الهجرة خلال جدار الوعاء."},
+  {topic:"Acute Inflammation",q:"The mechanism of increased vascular permeability by endothelial cell contraction involves:",opts:["Formation of permanent gaps","Temporary gap formation due to contraction","Cell death","Direct trauma"],correct:1,exp:"تقلص الخلايا البطانية → <strong>فجوات مؤقتة</strong> بينها → خروج السوائل والبروتينات. هذا الآلية الأسرع وتحدث بفعل الهيستامين والبراديكينين في بداية الالتهاب."},
+  {topic:"Acute Inflammation",q:"Opsonization enhances phagocytosis by:",opts:["Directly killing bacteria","Coating bacteria with antibodies and complement to facilitate recognition","Preventing bacterial reproduction","Increasing chemotaxis only"],correct:1,exp:"الأوبسونين (Opsonins) = جزيئات (أجسام مضادة + C3b من المتممة) <strong>تُغلف البكتيريا لتجعلها أسهل في التعرف عليها وابتلاعها</strong> من قبل البلاعم والعدلات."},
+  {topic:"Acute Inflammation",q:"Complement system activation in inflammation results in:",opts:["Only antibody production","Chemotaxis (C5a), opsonization (C3b), and membrane attack complex (C5-9)","Only vasoconstriction","Only B cell activation"],correct:1,exp:"تنشيط المتممة يؤدي إلى ثلاثة تأثيرات: <strong>C5a = كيموتاكسيس</strong> (يجذب العدلات)، <strong>C3b = أوبسونين</strong> (يغلف البكتيريا)، <strong>C5b-9 = MAC</strong> (يثقب جدار البكتيريا)."},
+  {topic:"Acute Inflammation",q:"Prostaglandins in acute inflammation cause:",opts:["Vasoconstriction and no fever","Vasodilation, fever, and pain sensitization","No vascular effects","Only chemotaxis"],correct:1,exp:"البروستاغلاندينات: <strong>توسع الأوعية + تحفيز الحمى</strong> (عبر المهاد) + <strong>تحسيس الألم</strong> (تجعل المستقبلات أكثر حساسية). الأسبرين يعمل بتثبيط إنتاج البروستاغلاندينات."},
+  {topic:"Acute Inflammation",q:"Leukotrienes in acute inflammation are produced by:",opts:["Liver","Neutrophils and mast cells via arachidonic acid","Red blood cells","Platelets only"],correct:1,exp:"الليكوترينات تُنتج من <strong>العدلات والخلايا البدينة عبر مسار حمض الأراكيدونيك</strong> (مسار الليبوكسيجيناز). تسبب توسع الأوعية وزيادة نفاذيتها وتجذب العدلات."},
+  {topic:"Acute Inflammation",q:"Histamine is released from:",opts:["Neutrophils","Mast cells, basophils, and platelets","Lymphocytes","Macrophages"],correct:1,exp:"الهيستامين يُطلق من: <strong>الخلايا البدينة (Mast cells) + الباسوفيلات + الصفائح الدموية</strong>. يسبب توسع الأوعية وزيادة نفاذيتها - هو السبب الرئيسي للأعراض المبكرة في الحساسية والالتهاب."},
+  {topic:"Acute Inflammation",q:"The outcomes of acute inflammation are:",opts:["Only resolution","Resolution, abscess, chronic inflammation, or fibrosis","Only fibrosis","Only chronic inflammation"],correct:1,exp:"نتائج الالتهاب الحاد أربعة: <strong>الحل (Resolution)</strong> إذا كان الضرر بسيطاً، <strong>الخراج</strong> في العدوى البكتيرية، <strong>الالتهاب المزمن</strong> إذا استمر المحفز، <strong>التليف</strong> إذا كان الضرر واسعاً."},
+  {topic:"Acute Inflammation",q:"The exudate in acute inflammation differs from transudate in that exudate:",opts:["Has low protein content","Has high protein content and specific gravity above 1.020","Is always clear","Has no cells"],correct:1,exp:"الإفراز (Exudate) = سائل التهابي غني بالبروتينات والخلايا (كثافة نوعية > 1.020). يختلف عن الرشح (Transudate) الذي هو سائل بروتين منخفض يتشكل بسبب اختلال ضغط الأسموز."},
+  {topic:"Acute Inflammation",q:"Nitric oxide (NO) as a chemical mediator of inflammation:",opts:["Causes vasoconstriction","Causes vasodilation and has antimicrobial properties","Has no effect on blood vessels","Only activates complement"],correct:1,exp:"أكسيد النيتريك (NO): <strong>يوسع الأوعية</strong> (عن طريق ارتخاء العضلات الملساء) + له <strong>خصائص مضادة للميكروبات</strong> (يتحول لمواد سامة للبكتيريا). ينتج من البطانة والبلاعم."},
+  {topic:"Acute Inflammation",q:"The main goal of acute inflammation is:",opts:["Tissue destruction","Elimination of the causative agent and initiation of repair","Permanent fibrosis","Cell adaptation"],correct:1,exp:"الهدف الرئيسي للالتهاب الحاد: <strong>القضاء على العامل المسبب</strong> (بكتيريا، سموم، خلايا ميتة) + <strong>بدء عملية الإصلاح</strong>. الالتهاب في حد ذاته استجابة وقائية وليس المرض."},
+  {topic:"Acute Inflammation",q:"In the vascular phase of acute inflammation, the first change is:",opts:["Vasodilation","Transient vasoconstriction","Increased permeability","Leukocyte margination"],correct:1,exp:"أول تغيير وعائي في الالتهاب الحاد هو <strong>تضيق وعائي عابر (Transient Vasoconstriction)</strong> يدوم ثوانٍ فقط، يعقبه توسع وعائي أطول أمداً يسبب أعراض الالتهاب المعروفة."},
+  {topic:"Acute Inflammation",q:"Platelet activating factor (PAF) in inflammation causes:",opts:["Only platelet aggregation","Platelet aggregation, vasodilation, increased permeability, and leukocyte activation","Only vasoconstriction","Only fever"],correct:1,exp:"عامل تنشيط الصفائح (PAF) متعدد التأثيرات: <strong>تجمع الصفائح + توسع الأوعية + زيادة النفاذية + تنشيط الكريات البيضاء</strong>. يُطلق من الخلايا البدينة والعدلات والبطانة."},
+  {topic:"Acute Inflammation",q:"Cytokines IL-1 and TNF in acute inflammation mainly cause:",opts:["Local vasodilation only","Systemic effects including fever, acute phase response, and leukocytosis","Complement activation only","Direct bacterial killing"],correct:1,exp:"الإنترلوكين-1 وعامل نخر الورم (TNF): تأثيرات جهازية رئيسية مثل <strong>الحمى</strong> (عبر البروستاغلاندين E2 في المهاد) + <strong>استجابة الطور الحاد</strong> + <strong>زيادة الكريات البيضاء</strong> في الدم."},
+  {topic:"Acute Inflammation",q:"Neutrophil extracellular traps (NETs) are:",opts:["Structures that trap bacteria inside phagosomes","Nuclear chromatin released to trap and kill extracellular bacteria","Cell surface receptors","Antigens on neutrophil surface"],correct:1,exp:"المصائد خارج الخلوية للعدلات (NETs) = <strong>كروماتين نووي تطلقه العدلات خارجياً</strong> لتحاصر وتقتل البكتيريا الكبيرة التي لا تستطيع ابتلاعها. آلية دفاعية متخصصة."},
+  {topic:"Acute Inflammation",q:"The mechanism of bacterial killing inside neutrophils involves:",opts:["Only mechanical destruction","Reactive oxygen species (respiratory burst), lysosomal enzymes, and antimicrobial proteins","Only antibody action","Only complement"],correct:1,exp:"قتل البكتيريا داخل العدلات يتم بثلاث آليات: <strong>أنواع الأكسجين التفاعلي (Respiratory burst)</strong> + <strong>إنزيمات ليزوزومية</strong> (كالإيلاستاز) + <strong>بروتينات مضادة للميكروبات</strong> (كالديفنسين)."},
+  {topic:"Acute Inflammation",q:"Which finding in the blood test indicates acute inflammation?",opts:["Decreased ESR","Leukocytosis (elevated WBC count)","Decreased CRP","Thrombocytopenia"],correct:1,exp:"<strong>ارتفاع تعداد الكريات البيضاء (Leukocytosis)</strong> في فحص الدم يشير للالتهاب الحاد. تُطلق نخاع العظم المزيد من الكريات البيضاء استجابةً للإشارات الالتهابية."},
+  {topic:"Acute Inflammation",q:"Bradykinin as an inflammatory mediator is responsible for:",opts:["Only vasoconstriction","Pain sensitization, vasodilation, and increased vascular permeability","Only chemotaxis","Complement activation only"],correct:1,exp:"البراديكينين (Bradykinin) من وسائط الالتهاب المهمة: <strong>تحسيس مستقبلات الألم + توسع الأوعية + زيادة نفاذية الأوعية</strong>. يتشكل من الكينينوجين بتأثير الكاليكرين."},
+  {topic:"Acute Inflammation",q:"Margination of leukocytes refers to:",opts:["Migration of leukocytes through the vessel wall","Accumulation of leukocytes along the periphery of blood vessels near the endothelium","Killing of bacteria by leukocytes","Leukocyte adhesion to collagen"],correct:1,exp:"الهامشية (Margination) = <strong>تراكم الكريات البيضاء على طول حافة الأوعية الدموية</strong> قريبة من البطانة. تحدث بسبب تباطؤ تدفق الدم (Stasis) في الالتهاب، وهي الخطوة الأولى قبل الالتصاق والهجرة."},
+
+  // ===== TOPIC 5: CHRONIC INFLAMMATION (Q121-145) =====
+  {topic:"Chronic Inflammation",q:"Chronic inflammation differs from acute inflammation in that it:",opts:["Is always shorter in duration","Is characterized by mononuclear cells and tissue destruction with repair","Has only vascular changes","Never leads to fibrosis"],correct:1,exp:"الالتهاب المزمن يتميز بـ: <strong>خلايا أحادية النواة</strong> (لمفاويات، بلاعم) بدلاً من العدلات + <strong>تدمر الأنسجة مع محاولات الإصلاح معاً في نفس الوقت</strong> + يستمر أسابيع إلى سنوات."},
+  {topic:"Chronic Inflammation",q:"The hallmark cells of chronic inflammation are:",opts:["Neutrophils and eosinophils","Lymphocytes and macrophages","Basophils and mast cells","Red blood cells and platelets"],correct:1,exp:"الخلايا المميزة للالتهاب المزمن: <strong>اللمفاويات والبلاعم</strong>. البلاعم = المنظف الرئيسي والمقدم للمستضد. اللمفاويات = التنظيم المناعي والاستجابة التكيفية."},
+  {topic:"Chronic Inflammation",q:"Granulomatous inflammation is a type of chronic inflammation characterized by:",opts:["Only neutrophil accumulation","Collection of activated macrophages (epithelioid cells) surrounded by lymphocytes","Massive fibrosis without cellular reaction","Only plasma cell infiltration"],correct:1,exp:"الالتهاب الحبيبي = <strong>تجمع البلاعم المنشطة (الخلايا الظهارانية) محاطة باللمفاويات</strong>. يحدث ضد المواد غير القابلة للهضم أو الكائنات الدقيقة التي لا يستطيع الجسم القضاء عليها."},
+  {topic:"Chronic Inflammation",q:"The causes of chronic inflammation include all EXCEPT:",opts:["Persistent infections (tuberculosis, fungi)","Autoimmune diseases","Bacterial pneumonia (most cases)","Foreign bodies"],correct:2,exp:"الالتهاب الرئوي البكتيري المعتاد يسبب التهاباً <strong>حاداً</strong>. أسباب الالتهاب المزمن: <strong>العدوى المستمرة</strong> (كالسل) + <strong>الأمراض المناعية الذاتية</strong> + <strong>الأجسام الغريبة</strong> + التعرض المزمن للمهيجات."},
+  {topic:"Chronic Inflammation",q:"Epithelioid cells in granuloma are:",opts:["Epithelial cells that become inflamed","Activated macrophages with abundant pale cytoplasm resembling epithelial cells","T lymphocytes","Fibroblasts"],correct:1,exp:"الخلايا الظهارانية (Epithelioid cells) هي في الواقع <strong>بلاعم منشطة بشكل كبير</strong> تشبه الخلايا الظهارية في شكلها تحت الميكروسكوب. هي اللبنة الأساسية في الورام الحبيبي."},
+  {topic:"Chronic Inflammation",q:"Giant cells in granulomatous inflammation form by:",opts:["Rapid cell division","Fusion of multiple macrophages or multiple nuclear divisions without cell division","Lymphocyte transformation","Fibroblast activation"],correct:1,exp:"الخلايا العملاقة تتشكل عبر <strong>اندماج عدة بلاعم</strong> (Fusion) أو بانقسام نووي متعدد دون انقسام خلوي. نتيجة: خلية واحدة ضخمة بعشرات النوى."},
+  {topic:"Chronic Inflammation",q:"Langhans giant cells have nuclei arranged:",opts:["Randomly throughout cytoplasm","Peripherally in a horseshoe pattern","In the center only","In two parallel rows"],correct:1,exp:"خلايا Langhans العملاقة تميزها <strong>ترتيب النوى على الطرف في شكل حدوة حصان (Horseshoe pattern)</strong>. تُرى في السل والساركويد. تختلف عن خلايا الجسم الغريب التي نواتها عشوائية."},
+  {topic:"Chronic Inflammation",q:"Foreign body-type giant cells differ from Langhans cells in:",opts:["Number of nuclei","Irregular scattered nuclei in presence of indigestible material","Location in tissue","Ability to phagocytose"],correct:1,exp:"خلايا الجسم الغريب تختلف عن Langhans في: <strong>نواتها مبعثرة بشكل غير منتظم</strong> (ليست بشكل حدوة حصان) وتتشكل عادةً حول الأجسام الغريبة غير القابلة للهضم (كالخيوط الجراحية والطلق)."},
+  {topic:"Chronic Inflammation",q:"The two types of granuloma are:",opts:["Acute and chronic granuloma","Foreign body granuloma and immune granuloma (e.g., tuberculosis)","Suppurative and non-suppurative","Fibrous and cellular"],correct:1,exp:"نوعا الورام الحبيبي: <strong>ورام حبيبي جسم غريب</strong> (بسبب أجسام غريبة لا تحفز مناعة) + <strong>ورام حبيبي مناعي</strong> (كالسل والساركويد - بسبب عدوى أو مستضدات تحفز Th1)."},
+  {topic:"Chronic Inflammation",q:"Immune (hypersensitivity) granuloma is initiated by:",opts:["Inert foreign material","T cell-mediated (Th1) immune response to persistent antigens","B cell antibody response","Complement activation only"],correct:1,exp:"الورام الحبيبي المناعي (كما في السل) ينشأ بواسطة <strong>استجابة مناعية T خلوية (Th1)</strong> ضد مستضدات مستمرة. خلايا T تُفرز IFN-γ الذي ينشط البلاعم ويحول لخلايا ظهارانية."},
+  {topic:"Chronic Inflammation",q:"The clinical significance of granulomatous inflammation is:",opts:["It is always harmless","It can cause tissue damage and is associated with diseases like TB and sarcoidosis","It never leads to fibrosis","It is only a cosmetic concern"],correct:1,exp:"أهمية الالتهاب الحبيبي: <strong>يُسبب تدمراً نسيجياً</strong> ومرتبط بأمراض مهمة كالسل، الساركويد، الجذام، الكرون. قد يتليف ويسبب خلل وظيفي دائم في العضو المصاب."},
+  {topic:"Chronic Inflammation",q:"In chronic inflammation, tissue repair and destruction occur:",opts:["Sequentially (first destruction then repair)","Simultaneously (at the same time)","Only repair without destruction","Only destruction without repair"],correct:1,exp:"ميزة مهمة للالتهاب المزمن: تدمر الأنسجة وإصلاحها يحدثان <strong>في نفس الوقت (Simultaneously)</strong>. هذا ما يميزه عن الالتهاب الحاد حيث يأتي الإصلاح بعد الحل."},
+  {topic:"Chronic Inflammation",q:"Which of the following diseases is characterized by granulomatous inflammation?",opts:["Bacterial pneumonia","Myocardial infarction","Tuberculosis and Crohn's disease","Viral hepatitis"],correct:2,exp:"<strong>السل ومرض كرون</strong> كلاهما من الأمراض الكلاسيكية للالتهاب الحبيبي. السل: ورام حبيبي مناعي بسبب المتفطرة. كرون: ورام حبيبي في جدار الأمعاء لأسباب غير معروفة تماماً."},
+  {topic:"Chronic Inflammation",q:"Macrophages in chronic inflammation are derived from:",opts:["B lymphocytes","Monocytes that migrate from blood","Neutrophils","Plasma cells"],correct:1,exp:"البلاعم في الالتهاب المزمن تأتي من <strong>المونوسيتات التي تهاجر من الدم</strong>. عند دخولها النسيج تتمايز إلى بلاعم. هي 'المستخدمات الدائمة' في الالتهاب المزمن (تعيش أسابيع إلى شهوات)."},
+  {topic:"Chronic Inflammation",q:"Plasma cells in chronic inflammation produce:",opts:["Cytokines only","Antibodies (immunoglobulins)","Complement proteins","Histamine"],correct:1,exp:"الخلايا البلازمية (الناتجة من تمايز الخلايا B) وظيفتها الرئيسية <strong>إنتاج الأجسام المضادة (Immunoglobulins)</strong>. تُرى في مواقع الالتهاب المزمن حيث تحتاج الاستجابة المناعية الخلطية."},
+  {topic:"Chronic Inflammation",q:"The role of macrophages in chronic inflammation includes all EXCEPT:",opts:["Phagocytosis and killing of microorganisms","Antigen presentation to T lymphocytes","Production of B cells","Secretion of cytokines and growth factors"],correct:2,exp:"البلاعم في الالتهاب المزمن تقوم بـ: البلعمة، تقديم المستضد للخلايا T، إفراز السيتوكينات والعوامل النامية. لكنها <strong>لا تُنتج الخلايا B</strong> (الخلايا B تتشكل في نخاع العظم)."},
+  {topic:"Chronic Inflammation",q:"Eosinophils are prominent in:",opts:["Bacterial infections","Viral hepatitis","Allergic reactions and parasitic infections","Fungal infections"],correct:2,exp:"الإيزينوفيلات كثيرة في: <strong>تفاعلات الحساسية</strong> (الربو، الحساسية الأنفية) و<strong>العدوى الطفيلية</strong> (الديدان). تحرر بروتينات سمية ضد الطفيليات وتُخفف الاستجابة الالتهابية."},
+
+  // ===== TOPIC 6: THYROID DISORDERS (Q146-170) =====
+  {topic:"Thyroid Disorders",q:"What is the most common cause of hyperthyroidism?",opts:["Hashimoto's thyroiditis","Toxic multinodular goitre","Graves' disease","Thyroid cancer"],correct:2,exp:"<strong>مرض غريفز (Graves' disease)</strong> هو السبب الأكثر شيوعاً لفرط نشاط الغدة الدرقية. هو مرض مناعي ذاتي تتشكل فيه أجسام مضادة ضد مستقبل TSH مما يحفز الغدة باستمرار."},
+  {topic:"Thyroid Disorders",q:"Graves' disease is characterized by:",opts:["Hypothyroidism","Autoimmune disorder with autoantibodies against TSH receptor causing hyperthyroidism","Bacterial infection of thyroid","Iodine deficiency"],correct:1,exp:"مرض غريفز: <strong>اضطراب مناعي ذاتي</strong> تتشكل فيه أجسام مضادة ضد مستقبل TSH (TSH receptor autoantibodies) → تحفيز مستمر للغدة الدرقية → إنتاج زائد لهرمون الغدة الدرقية."},
+  {topic:"Thyroid Disorders",q:"Graves' ophthalmopathy refers to:",opts:["Cataracts in Graves' disease","Gradual protrusion of the eyes (exophthalmos)","Blurred vision due to thyroid hormones","Decreased tear production"],correct:1,exp:"اعتلال العين في غريفز (Graves' Ophthalmopathy) = <strong>جحوظ العينين التدريجي (Exophthalmos)</strong>. يحدث بسبب التهاب الأنسجة خلف المحجر بسبب الاستجابة المناعية الذاتية، وليس بسبب هرمونات الغدة مباشرة."},
+  {topic:"Thyroid Disorders",q:"Graves' disease is treated with:",opts:["Levothyroxine","Anti-thyroid drugs like propylthiouracil","Iodine supplements","Antibiotics"],correct:1,exp:"علاج مرض غريفز: <strong>أدوية مضادة للغدة الدرقية</strong> كالبروبيلثيوراسيل (PTU) الذي يثبط إنتاج هرمون الغدة. خيارات أخرى: اليود المشع أو الاستئصال الجراحي."},
+  {topic:"Thyroid Disorders",q:"Symptoms of hyperthyroidism include all EXCEPT:",opts:["Heat intolerance","Weight loss","Palpitations","Weight gain and cold intolerance"],correct:3,exp:"زيادة الوزن وعدم تحمل البرد هي أعراض <strong>قصور الغدة الدرقية</strong> (Hypothyroidism)، العكس تماماً. أعراض فرط النشاط: فقدان الوزن، تعدم تحمل الحرارة، خفقان، إسهال، قلق."},
+  {topic:"Thyroid Disorders",q:"Hashimoto's thyroiditis is:",opts:["A bacterial infection of the thyroid","An autoimmune destruction of the thyroid leading to hypothyroidism","A benign tumor of the thyroid","Hyperthyroidism due to iodine excess"],correct:1,exp:"التهاب هاشيموتو = <strong>تدمير مناعي ذاتي للغدة الدرقية</strong> → يؤدي في النهاية لقصور الغدة الدرقية. السبب الأكثر شيوعاً لقصور الغدة في البلدان التي تملك كافية اليود."},
+  {topic:"Thyroid Disorders",q:"Goitre (Goiter) is defined as:",opts:["Cancer of the thyroid","Enlargement of the thyroid gland","Inflammation of the parathyroid","Decreased thyroid hormone production only"],correct:1,exp:"الدراق (Goitre) = <strong>تضخم الغدة الدرقية</strong>. قد يكون بسبب فرط النشاط (كغريفز) أو قصور النشاط (كنقص اليود) أو مجرد تضخم جزئي (عقيدي). وجود الدراق لا يحدد وظيفة الغدة."},
+  {topic:"Thyroid Disorders",q:"Simple (non-toxic) goitre is most commonly caused by:",opts:["Graves' disease","Iodine deficiency","Hashimoto's disease","Thyroid cancer"],correct:1,exp:"الدراق البسيط غير السام يكون في معظم الأحيان بسبب <strong>نقص اليود</strong>. اليود ضروري لصنع هرمون الغدة الدرقية. نقصه → ارتفاع TSH تعويضي → تضخم الغدة."},
+  {topic:"Thyroid Disorders",q:"In Graves' disease, the autoantibodies develop against:",opts:["Thyroglobulin","The thyroid stimulating hormone (TSH) receptor","Thyroid peroxidase","Thyroid hormone T4"],correct:1,exp:"في غريفز، الأجسام المضادة الذاتية تكون ضد <strong>مستقبل TSH (TSH receptor)</strong>. هذه الأجسام المضادة تحاكي عمل TSH وتحفز الغدة باستمرار → فرط نشاط مزمن."},
+  {topic:"Thyroid Disorders",q:"Toxic multinodular goitre differs from Graves' disease in that:",opts:["It causes hypothyroidism","It has autonomous functioning nodules without autoimmune mechanism","It only occurs in children","It is caused by iodine deficiency"],correct:1,exp:"الدراق العقيدي السمي يختلف عن غريفز في أن فرط النشاط بسبب <strong>عقيدات مستقلة الوظيفة</strong> (لا تحتاج TSH لتعمل) وليس بسبب آلية مناعية ذاتية. يكون في سن أكبر عادةً."},
+  {topic:"Thyroid Disorders",q:"Thyroid hormone acts on virtually all body cells. Its effects include:",opts:["Decreasing metabolic rate","Increasing metabolic rate, protein synthesis, and sensitivity to catecholamines","Decreasing heart rate","Causing weight gain"],correct:1,exp:"هرمون الغدة الدرقية يزيد: <strong>معدل الأيض الأساسي + تخليق البروتين + الحساسية للكاتيكولامينات</strong> (لذلك في الفرط: خفقان وقلق). يعمل على كل خلايا الجسم تقريباً."},
+  {topic:"Thyroid Disorders",q:"Symptoms of hypothyroidism include:",opts:["Weight loss and heat intolerance","Weight gain, cold intolerance, fatigue, and constipation","Diarrhea and palpitations","Exophthalmos and tremor"],correct:1,exp:"أعراض قصور الغدة الدرقية: <strong>زيادة الوزن + عدم تحمل البرد + إعياء + إمساك</strong>. أيضاً: بطء ضربات القلب، بحة في الصوت، بطء الحركة - كل شيء 'يتباطأ' بسبب انخفاض هرمون الأيض."},
+  {topic:"Thyroid Disorders",q:"Myxedema is a severe form of:",opts:["Hyperthyroidism","Hypothyroidism","Hyperparathyroidism","Acromegaly"],correct:1,exp:"الوذمة المخاطية (Myxedema) هي شكل حاد من <strong>قصور الغدة الدرقية</strong>. يتميز بتراكم mucopolysaccharides في الأنسجة → تورم خاص في الوجه واليدين والقدمين غير متقعر."},
+  {topic:"Thyroid Disorders",q:"Thyroid storm is a life-threatening complication of:",opts:["Hypothyroidism","Hyperthyroidism (Graves' disease)","Parathyroid disease","Adrenal disease"],correct:1,exp:"عاصفة الغدة الدرقية (Thyroid Storm) = مضاعفة قاتلة لـ<strong>فرط نشاط الغدة الدرقية</strong>. أعراض: حمى شديدة، قلق شديد، تسارع القلب، قد يؤدي لفشل قلبي. تُحرض بالجراحة أو العدوى."},
+  {topic:"Thyroid Disorders",q:"Cretinism results from:",opts:["Hyperthyroidism in adults","Congenital hypothyroidism in infants","Iodine excess in adults","Parathyroid hormone deficiency"],correct:1,exp:"القماءة (Cretinism) = قصور الغدة الدرقية الخلقي في الرضع. يسبب: <strong>تأخر النمو العقلي والجسدي</strong>، قِصر القامة، ملامح وجه خاصة. الكشف المبكر والعلاج ضروريان لتفادي الإعاقة الذهنية."},
+  {topic:"Thyroid Disorders",q:"Diarrhea, not constipation, is seen in:",opts:["Hypothyroidism","Hyperthyroidism","Both conditions","Neither condition"],correct:1,exp:"<strong>الإسهال</strong> يُرى في فرط نشاط الغدة الدرقية (Hyperthyroidism) بسبب زيادة حركة الأمعاء مع الأيض المرتفع. أما في قصور الغدة فيُرى الإمساك بسبب بطء وظائف الجهاز الهضمي."},
+  {topic:"Thyroid Disorders",q:"Exophthalmos (protruding eyes) is a specific feature of:",opts:["All types of hyperthyroidism","Graves' disease specifically","Hypothyroidism","Toxic nodular goitre"],correct:1,exp:"الجحوظ (Exophthalmos) خاص بـ<strong>مرض غريفز تحديداً</strong> وليس بكل أنواع فرط نشاط الغدة. ينتج من استجابة مناعية ذاتية تؤثر على الأنسجة خلف المحجر وليس بسبب هرمونات الغدة مباشرة."},
+  {topic:"Thyroid Disorders",q:"Which antibody is associated with Hashimoto's thyroiditis?",opts:["Anti-TSH receptor antibody","Anti-thyroid peroxidase (TPO) antibody","Anti-thyroglobulin only","No antibodies involved"],correct:1,exp:"التهاب هاشيموتو مرتبط بـ<strong>الأجسام المضادة ضد إنزيم بيروكسيداز الغدة الدرقية (anti-TPO)</strong>. هذه الأجسام المضادة تدمر الخلايا الدرقية تدريجياً → قصور تدريجي."},
+  {topic:"Thyroid Disorders",q:"The main treatment for hypothyroidism is:",opts:["Anti-thyroid drugs","Levothyroxine (synthetic T4) replacement","Radioactive iodine","Surgery"],correct:1,exp:"علاج قصور الغدة الدرقية: <strong>الليفوثيروكسين (T4 الصناعي)</strong> كعلاج تعويضي. يُؤخذ يومياً مدى الحياة في معظم الحالات. الجرعة تُعدَّل حسب مستوى TSH."},
+  {topic:"Thyroid Disorders",q:"Propylthiouracil (PTU) works by:",opts:["Replacing thyroid hormone","Inhibiting thyroid hormone production","Destroying thyroid tissue","Blocking TSH receptor"],correct:1,exp:"البروبيلثيوراسيل (PTU) يعمل بـ<strong>تثبيط إنتاج هرمونات الغدة الدرقية</strong> عبر تثبيط إنزيم بيروكسيداز الدرقي. أيضاً يُثبط تحويل T4 إلى T3 الأكثر فاعلية."},
+  {topic:"Thyroid Disorders",q:"Thyroid nodule that is more suspicious for malignancy is:",opts:["Hot nodule (functioning)","Cold nodule (non-functioning)","Multiple bilateral nodules","Calcified nodules only"],correct:1,exp:"العقدة 'الباردة' (Cold nodule) التي لا تمتص اليود المشع <strong>أكثر شكاً في الخباثة (السرطان)</strong> من العقدة الساخنة. معظم العقيدات الباردة حميدة لكن احتمال الخباثة أعلى."},
+
+  // ===== TOPIC 7: RBC DISORDERS (Q171-200) =====
+  {topic:"RBC Disorders",q:"What is hematology?",opts:["Study of the heart","The study of blood and blood-forming tissues","Study of hormones","Study of the lymphatic system"],correct:1,exp:"أمراض الدم (Hematology) = <strong>دراسة الدم وأنسجة تكوين الدم</strong> (نخاع العظم، الطحال، الغدد الليمفاوية). تشمل أمراض كرات الدم الحمراء والبيضاء والصفائح وأمراض التخثر."},
+  {topic:"RBC Disorders",q:"Anemia is defined as:",opts:["Increased red blood cells","Reduction in hemoglobin concentration below normal for age and sex","Increased white blood cells","Normal hemoglobin with decreased volume"],correct:1,exp:"فقر الدم (Anemia) = <strong>انخفاض تركيز الهيموجلوبين دون المستوى الطبيعي</strong> حسب العمر والجنس. يؤدي لنقص حمل الأكسجين للأنسجة. الطبيعي: رجال >13 g/dL، نساء >12 g/dL."},
+  {topic:"RBC Disorders",q:"The most common type of anemia worldwide is:",opts:["Sickle cell anemia","Aplastic anemia","Iron deficiency anemia","Megaloblastic anemia"],correct:2,exp:"<strong>فقر الدم بنقص الحديد</strong> هو الأكثر شيوعاً في العالم. الحديد ضروري لتكوين الهيموجلوbin. الأكثر تأثراً: الأطفال، الحوامل، والنساء في سن الخصوبة."},
+  {topic:"RBC Disorders",q:"Iron deficiency anemia is characterized by:",opts:["Macrocytic normochromic red cells","Microcytic hypochromic red cells","Normocytic normochromic cells","Spherocytes"],correct:1,exp:"فقر دم نقص الحديد يتميز بـ<strong>كريات دم حمراء صغيرة وشاحبة (Microcytic Hypochromic)</strong>. صغيرة: لأن الحديد ضروري لتكوين الهيموجلوبين الذي يملأ الكرية. شاحبة: لأن الهيموجلوبين هو ما يعطيها لونها."},
+  {topic:"RBC Disorders",q:"Megaloblastic anemia is caused by deficiency of:",opts:["Iron only","Vitamin B12 and/or Folate","Vitamin C","Calcium"],correct:1,exp:"فقر الدم الضخم الأرومي يُسبب بنقص: <strong>فيتامين B12 و/أو الفولات</strong>. كلاهما ضروري لتكوين الحمض النووي وانقسام الخلايا. بدونهما تكبر الكريات الحمراء وتعجز عن الانقسام الصحيح."},
+  {topic:"Thyroid Disorders",q:"Megaloblastic anemia is characterized by:",opts:["Small red cells","Large (macro-ovalocytic) red cells with hypersegmented neutrophils","Normal red cells with decreased count","Spherocytes"],correct:1,exp:"فقر الدم الضخم الأرومي يتميز بـ<strong>كريات دم حمراء كبيرة بيضاوية (Macro-ovalocytes)</strong> + <strong>عدلات متعددة الفصوص (>5 فصوص)</strong>. هذه العلامة الأخيرة مميزة جداً في التشخيص."},
+  {topic:"RBC Disorders",q:"Intrinsic factor is required for absorption of:",opts:["Iron","Folate","Vitamin B12","Vitamin C"],correct:2,exp:"العامل الداخلي (Intrinsic Factor) الذي تُنتجه خلايا المعدة الجدارية ضروري لامتصاص <strong>فيتامين B12</strong>. في حالة غيابه (كمرض الأنيميا الخبيثة) لا يمتص B12 مهما أكلت."},
+  {topic:"RBC Disorders",q:"Pernicious anemia is caused by:",opts:["Iron deficiency","Lack of intrinsic factor leading to B12 deficiency","Folic acid deficiency","Blood loss"],correct:1,exp:"الأنيميا الخبيثة (Pernicious Anemia) تحدث بسبب <strong>غياب العامل الداخلي</strong> (بسبب التهاب معدة مناعي ذاتي) → عدم امتصاص B12 → فقر دم ضخم أرومي + اضطرابات عصبية."},
+  {topic:"RBC Disorders",q:"Sickle cell anemia is caused by:",opts:["Iron deficiency","A point mutation in beta-globin gene causing abnormal hemoglobin (HbS)","Vitamin B12 deficiency","Bone marrow failure"],correct:1,exp:"فقر الدم المنجلي: <strong>طفرة نقطة في جين بيتا جلوبين</strong> → هيموجلوبين S بدلاً من A → في نقص الأكسجين تتشكل الكريات بشكل منجل → تسد الأوعية وتنكسر."},
+  {topic:"RBC Disorders",q:"Sickle cell disease primarily affects which population?",opts:["Asian populations only","African and Mediterranean populations predominantly","Only northern European populations","Equally all populations"],correct:1,exp:"فقر الدم المنجلي يؤثر بشكل رئيسي على <strong>السكان الأفارقة والبحر الأبيض المتوسط</strong>. يكثر في المناطق التي كان فيها الملاريا وبائية لأن حاملي صفة المنجل أكثر مقاومة للملاريا."},
+  {topic:"RBC Disorders",q:"Hemolytic anemia is characterized by:",opts:["Decreased red cell production","Increased destruction of red blood cells","Blood loss","Nutritional deficiency"],correct:1,exp:"فقر الدم الانحلالي = <strong>زيادة تدمير كريات الدم الحمراء</strong> (طبيعياً تعيش 120 يوماً). يؤدي لتراكم البيليروبين (يرقان)، زيادة اللاكتات ديهيدروجيناز، وانخفاض الهاماتوكريت."},
+  {topic:"RBC Disorders",q:"Aplastic anemia is characterized by:",opts:["Iron deficiency","Failure of bone marrow to produce blood cells","Excessive red cell destruction","Blood loss anemia"],correct:1,exp:"فقر الدم اللاتنسجي (Aplastic Anemia) = <strong>فشل نخاع العظم في إنتاج خلايا الدم</strong>. يشمل الأنيميا + نقص الصفائح + نقص الكريات البيضاء (pancytopenia). خطير جداً."},
+  {topic:"RBC Disorders",q:"Thalassemia is caused by:",opts:["Abnormal hemoglobin shape","Decreased or absent synthesis of normal globin chains","Iron deficiency","Vitamin B12 deficiency"],correct:1,exp:"الثلاسيميا: <strong>انخفاض أو غياب تكوين سلاسل الغلوبين الطبيعية</strong> (ألفا أو بيتا). نتيجة: كريات صغيرة هشة تنكسر بسرعة. الشائعة في البحر الأبيض المتوسط والشرق الأوسط."},
+  {topic:"RBC Disorders",q:"Polycythemia refers to:",opts:["Decreased red blood cells","Increased red blood cell mass","Normal red blood cells with decreased size","White blood cell increase"],correct:1,exp:"كثرة الحمر (Polycythemia) = <strong>زيادة في كتلة كريات الدم الحمراء</strong>. قد تكون أولية (Polycythemia Vera - طفرة جينية) أو ثانوية (استجابة لنقص أكسجين كما في أمراض الرئة أو ارتفاع الأماكن)."},
+  {topic:"RBC Disorders",q:"The normal lifespan of a red blood cell is approximately:",opts:["30 days","60 days","120 days","180 days"],correct:2,exp:"عمر كرية الدم الحمراء الطبيعي <strong>120 يوماً</strong> تقريباً. بعدها يتم تكسيرها في الطحال والكبد ونخاع العظم. هذه المعلومة مهمة لفهم فقر الدم الانحلالي الذي يقصر هذا العمر."},
+  {topic:"RBC Disorders",q:"Reticulocytes in the blood indicate:",opts:["Aged red blood cells","Young, newly released red blood cells indicating active erythropoiesis","White blood cell precursors","Platelet precursors"],correct:1,exp:"الخلايا الشبكية (Reticulocytes) = <strong>كريات دم حمراء حديثة تدل على نشاط تكوين الكريات الحمراء</strong>. ارتفاعها بعد العلاج بالحديد يدل على استجابة جيدة. ارتفاعها في فقر الدم الانحلالي يدل على محاولة تعويض."},
+  {topic:"RBC Disorders",q:"Causes of iron deficiency anemia include all EXCEPT:",opts:["Chronic blood loss","Inadequate dietary intake","Increased demands in pregnancy","Decreased red cell destruction"],correct:3,exp:"انخفاض تدمر الكريات الحمراء <strong>لا يسبب</strong> فقر دم - بالعكس سيزيد عدد الكريات. أسباب نقص الحديد: نزيف مزمن + سوء التغذية + زيادة الطلب في الحمل."},
+  {topic:"RBC Disorders",q:"In hemolytic anemia, which lab finding is typically elevated?",opts:["Serum ferritin","Serum bilirubin (unconjugated) and LDH","Serum iron only","Transferrin saturation"],correct:1,exp:"في فقر الدم الانحلالي، تكسر الكريات الحمراء يُطلق الهيموجلوبين → يتحول لـ<strong>بيليروبين غير المترابط (ترتفع) + LDH (ترتفع)</strong>. يؤدي لليرقان. البيليروبين المترابط طبيعي."},
+  {topic:"RBC Disorders",q:"Erythropoietin (EPO) is mainly produced by:",opts:["Bone marrow","Kidneys","Liver","Spleen"],correct:1,exp:"الإريثروبويتين (EPO) يُنتج بشكل رئيسي من <strong>الكلى</strong> استجابةً لنقص الأكسجين. يُحفز نخاع العظم لإنتاج المزيد من كريات الدم الحمراء. في الفشل الكلوي المزمن ينخفض EPO → أنيميا مزمنة."},
+  {topic:"RBC Disorders",q:"Which type of anemia is associated with neurological symptoms?",opts:["Iron deficiency anemia","Folate deficiency","Vitamin B12 (pernicious anemia)","Sickle cell anemia"],correct:2,exp:"فقر الدم بنقص <strong>فيتامين B12</strong> خاص بأعراض عصبية (Subacute combined degeneration) لأن B12 ضروري لصيانة غلاف المايلين العصبي. نقص الفولات يسبب أنيميا ضخمة لكن بدون أعراض عصبية."},
+  {topic:"RBC Disorders",q:"The CBC (Complete Blood Count) in iron deficiency anemia typically shows:",opts:["High MCV, low MCH","Low MCV, low MCH, low MCHC (microcytic hypochromic)","High MCV, high MCH","Normal MCV with low platelets"],correct:1,exp:"في فقر دم نقص الحديد: <strong>MCV منخفض (كريات صغيرة) + MCH منخفض + MCHC منخفض (كريات شاحبة)</strong>. هذه النمط الكلاسيكي للأنيميا الصغيرة الكريات قليلة اللون."},
+];
+
+let mode = 'exam';
+let currentQ = 0;
+let score = {correct: 0, wrong: 0, skipped: 0};
+let answers = new Array(200).fill(null);
+let timer = null;
+let timeLeft = 30;
+
+function selectMode(m) {
+  mode = m;
+  document.getElementById('mode-exam').classList.toggle('selected', m === 'exam');
+  document.getElementById('mode-study').classList.toggle('selected', m === 'study');
+}
+
+function startExam() {
+  // shuffle questions
+  for(let i = QUESTIONS.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [QUESTIONS[i], QUESTIONS[j]] = [QUESTIONS[j], QUESTIONS[i]];
+  }
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  document.getElementById('timerBar').style.display = mode === 'exam' ? 'block' : 'none';
+  currentQ = 0;
+  score = {correct: 0, wrong: 0, skipped: 0};
+  answers = new Array(200).fill(null);
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('scoreC').textContent = score.correct;
+  document.getElementById('scoreW').textContent = score.wrong;
+  document.getElementById('progressFill').style.width = ((currentQ / 200) * 100 + 0.5) + '%';
+  document.getElementById('topicTag').textContent = q.topic;
+  document.getElementById('questionText').textContent = q.q;
+
+  const opts = document.getElementById('optionsList');
+  opts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('explanationBox').className = 'explanation-box';
+  document.getElementById('nextBtn').className = 'next-btn';
+
+  if (mode === 'exam') startTimer();
+}
+
+function startTimer() {
+  clearInterval(timer);
+  timeLeft = 30;
+  updateTimerBar();
+  timer = setInterval(() => {
+    timeLeft--;
+    updateTimerBar();
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      score.skipped++;
+      answers[currentQ] = -1;
+      showCorrect(-1);
+    }
+  }, 1000);
+}
+
+function updateTimerBar() {
+  const fill = document.getElementById('timerFill');
+  fill.style.width = (timeLeft / 30 * 100) + '%';
+  fill.className = 'timer-fill' + (timeLeft <= 10 ? ' danger' : timeLeft <= 20 ? ' warning' : '');
+}
+
+function selectAnswer(idx, btn) {
+  if (answers[currentQ] !== null) return;
+  clearInterval(timer);
+  answers[currentQ] = idx;
+  const q = QUESTIONS[currentQ];
+  const buttons = document.querySelectorAll('.option-btn');
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (idx === q.correct) {
+    btn.classList.add('correct-ans');
+    score.correct++;
+    showExplanation(true, q.exp, q.opts[q.correct]);
+  } else {
+    btn.classList.add('wrong-ans');
+    buttons[q.correct].classList.add('show-correct');
+    score.wrong++;
+    showExplanation(false, q.exp, q.opts[q.correct]);
+  }
+
+  document.getElementById('scoreC').textContent = score.correct;
+  document.getElementById('scoreW').textContent = score.wrong;
+  document.getElementById('nextBtn').className = 'next-btn show';
+}
+
+function showCorrect(selected) {
+  const q = QUESTIONS[currentQ];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(b => b.disabled = true);
+  buttons[q.correct].classList.add('show-correct');
+  showExplanation(false, q.exp + '<br><br>⏰ انتهى الوقت! الإجابة الصحيحة موضحة أعلاه.', q.opts[q.correct]);
+  document.getElementById('nextBtn').className = 'next-btn show';
+}
+
+function showExplanation(isCorrect, text, correctOpt) {
+  const box = document.getElementById('explanationBox');
+  const header = document.getElementById('expHeader');
+  const body = document.getElementById('expBody');
+  
+  if (isCorrect) {
+    header.className = 'exp-header correct-head';
+    header.innerHTML = '✅ إجابة صحيحة!';
+  } else {
+    header.className = 'exp-header wrong-head';
+    header.innerHTML = `❌ الإجابة الصحيحة: <strong>${correctOpt}</strong>`;
+  }
+  body.innerHTML = '📚 <strong>الشرح:</strong> ' + text;
+  box.className = 'explanation-box show';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= 200) {
+    showResults();
+  } else {
+    loadQuestion();
+    window.scrollTo(0, 0);
+  }
+}
+
+function showResults() {
+  clearInterval(timer);
+  document.getElementById('exam').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  
+  const total = 200;
+  const pct = Math.round((score.correct / total) * 100);
+  
+  document.getElementById('finalScore').textContent = score.correct;
+  document.getElementById('totalCorrect').textContent = score.correct;
+  document.getElementById('totalWrong').textContent = score.wrong;
+  document.getElementById('totalSkipped').textContent = score.skipped;
+  document.getElementById('scorePercent').textContent = pct + '%';
+
+  let grade, emoji, arabic, perform;
+  if (pct >= 90) { grade='A+'; emoji='🏆'; arabic='ممتاز جداً، أداء رائع!'; perform='Excellent'; }
+  else if (pct >= 80) { grade='A'; emoji='🥇'; arabic='ممتاز! استمر بهذا المستوى'; perform='Very Good'; }
+  else if (pct >= 70) { grade='B'; emoji='🥈'; arabic='جيد جداً! بس راجع اللي غلطته'; perform='Good'; }
+  else if (pct >= 60) { grade='C'; emoji='🥉'; arabic='جيد، محتاج مراجعة أكثر'; perform='Average'; }
+  else if (pct >= 50) { grade='D'; emoji='📚'; arabic='مقبول، ركز أكثر على المواد'; perform='Below Average'; }
+  else { grade='F'; emoji='💪'; arabic='راجع المادة وحاول مرة ثانية، تقدر!'; perform='Needs Improvement'; }
+
+  document.getElementById('resultsEmoji').textContent = emoji;
+  document.getElementById('resultsTitle').textContent = 'Exam Complete!';
+  document.getElementById('resultsArabic').textContent = arabic;
+  document.getElementById('gradeText').textContent = grade;
+  document.getElementById('performText').textContent = perform;
+
+  // Draw question map
+  const map = document.getElementById('qMap');
+  map.innerHTML = '';
+  for (let i = 0; i < 200; i++) {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (answers[i] === null || answers[i] === -1 ? '' : answers[i] === QUESTIONS[i].correct ? ' c' : ' w');
+    d.textContent = i + 1;
+    map.appendChild(d);
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function restartExam() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('splash').style.display = 'flex';
+}
+
+function reviewWrong() {
+  // Filter wrong questions and restart with them
+  const wrongQs = QUESTIONS.filter((q, i) => answers[i] !== null && answers[i] !== -1 && answers[i] !== q.correct);
+  if (wrongQs.length === 0) {
+    alert('ما عندك أسئلة غلط - أداء مثالي! 🎉');
+    return;
+  }
+  // replace questions array with wrong ones for review
+  QUESTIONS.splice(0, QUESTIONS.length, ...wrongQs);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  currentQ = 0;
+  score = {correct: 0, wrong: 0, skipped: 0};
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('progressFill').style.width = '0.5%';
+  loadQuestion();
+}
+</script>
+</body>
+</html>
